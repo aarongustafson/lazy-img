@@ -322,9 +322,12 @@ the getter. Invalid `min-inline-size` values warn and don’t qualify; named
 breakpoints take precedence over a numeric size condition.
 
 Set properties before definition if needed: the component replays them through
-its setters on connection, before creating an image or checking conditions.
-Detached configuration doesn’t create or activate a new image. In view mode,
-configuration callbacks don’t bypass intersection.
+its setters during upgrade, including `customElements.upgrade(element)` while
+detached. Getters and attributes are synchronized immediately, without own
+properties shadowing the accessors. Later detached assignments also reflect,
+but don’t create or activate an image. Connection checks for shadowing again
+before rendering or checking conditions. In view mode, configuration callbacks
+don’t bypass intersection.
 
 After creation, changing `src`, `srcset`, or `sizes` doesn’t update the image
 immediately. Other image attributes update the existing image; a later render

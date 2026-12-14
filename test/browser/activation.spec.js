@@ -153,3 +153,101 @@ test('class-only imports do not register and pre-definition properties wait for 
 	await page.locator('#upgrade').scrollIntoViewIfNeeded();
 	await expect(page.locator('#upgrade')).toHaveAttribute('loaded', '');
 });
+
+test('upgrading a detached element replays every primitive property without activating it', async ({
+	page,
+}) => {
+	const configuration = [
+		[
+			'src',
+			'src',
+			'/missing-detached.svg',
+			'/missing-detached-updated.svg',
+		],
+		['alt', 'alt', 'Niños & niñas', 'Un campo <tranquilo> & verde'],
+		['srcset', 'srcset', '/small.svg 400w, /large.svg 800w', null],
+		['sizes', 'sizes', '100vw', null],
+		['width', 'width', '600', '800'],
+		['height', 'height', '400', '600'],
+		['loading', 'loading', 'lazy', 'eager'],
+		['decoding', 'decoding', 'async', 'sync'],
+		['fetchPriority', 'fetchpriority', 'low', 'high'],
+		['crossOrigin', 'crossorigin', 'anonymous', 'use-credentials'],
+		['referrerPolicy', 'referrerpolicy', 'no-referrer', 'same-origin'],
+		['minInlineSize', 'min-inline-size', '0', null],
+		['namedBreakpoints', 'named-breakpoints', 'medium, large', null],
+		['query', 'query', 'view', 'view'],
+		['viewRangeStart', 'view-range-start', 'entry 50%', 'entry 0%'],
+	];
+	const result = await page.evaluate(async (configuration) => {
+		const { LazyImgElement } = await import(
+			new URL('/index.js', location.href).href
+		);
+		const element = document.createElement('lazy-img');
+		element.id = 'detached';
+		element.style.cssText =
+			'display:block;margin-top:1500px;width:200px;height:100px';
+		element.setAttribute('src', '/authored-original.svg');
+		element.setAttribute('query', 'media');
+		for (const [property, , value] of configuration) {
+			element[property] = value;
+		}
+		window.detachedActivations = 0;
+		element.addEventListener('lazy-img:loaded', () => {
+			window.detachedActivations += 1;
+		});
+		customElements.define('lazy-img', LazyImgElement);
+		customElements.upgrade(element);
+		const snapshot = () => ({
+			ownProperties: configuration
+				.map(([property]) => property)
+				.filter((property) => Object.hasOwn(element, property)),
+			properties: Object.fromEntries(
+				configuration.map(([property]) => [
+					property,
+					element[property],
+				]),
+			),
+			attributes: Object.fromEntries(
+				configuration.map(([, attribute]) => [
+					attribute,
+					element.getAttribute(attribute),
+				]),
+			),
+			imageCount: element.shadowRoot.querySelectorAll('img').length,
+			loaded: element.loaded,
+			activations: window.detachedActivations,
+			connected: element.isConnected,
+		});
+		const upgraded = snapshot();
+		for (const [property, , , value] of configuration) {
+			element[property] = value;
+		}
+		window.detachedImage = element;
+		return { upgraded, assigned: snapshot() };
+	}, configuration);
+	for (const [stage, valueIndex] of [
+		['upgraded', 2],
+		['assigned', 3],
+	]) {
+		expect(result[stage]).toEqual({
+			ownProperties: [],
+			properties: Object.fromEntries(
+				configuration.map((entry) => [entry[0], entry[valueIndex]]),
+			),
+			attributes: Object.fromEntries(
+				configuration.map((entry) => [entry[1], entry[valueIndex]]),
+			),
+			imageCount: 0,
+			loaded: false,
+			activations: 0,
+			connected: false,
+		});
+	}
+	await page.evaluate(() => document.body.append(window.detachedImage));
+	await expect(page.locator('#detached')).not.toHaveAttribute('loaded');
+	await expect(page.locator('#detached img')).toHaveCount(0);
+	await page.locator('#detached').scrollIntoViewIfNeeded();
+	await expect(page.locator('#detached')).toHaveAttribute('loaded', '');
+	expect(await page.evaluate(() => window.detachedActivations)).toBe(1);
+});

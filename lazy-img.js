@@ -406,6 +406,9 @@ export class LazyImgElement extends HTMLElement {
 				height: auto;
 			}
 		`;
+		this._upgradingProperties = true;
+		this._upgradeReflectedProperties();
+		this._upgradingProperties = false;
 	}
 
 	connectedCallback() {
