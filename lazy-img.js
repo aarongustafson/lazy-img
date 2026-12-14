@@ -206,6 +206,14 @@ function getIntersectionObserverKey(rootMargin, threshold) {
 	return `${rootMargin}|${threshold}`;
 }
 
+function notifyIntersectionCallbacks(entries, callbacks, threshold) {
+	entries.forEach((entry) => {
+		if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+			callbacks.forEach((callback) => callback(entry));
+		}
+	});
+}
+
 /**
  * Gets or creates a shared IntersectionObserver for a configuration
  * @param {string} rootMargin
@@ -218,17 +226,8 @@ function getSharedIntersectionObserver(rootMargin, threshold) {
 	if (!sharedIntersectionObservers.has(key)) {
 		const callbacks = new Set();
 		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (
-						entry.isIntersecting &&
-						entry.intersectionRatio >= threshold
-					) {
-						// Call all registered callbacks for this observer
-						callbacks.forEach((callback) => callback(entry));
-					}
-				});
-			},
+			(entries) =>
+				notifyIntersectionCallbacks(entries, [...callbacks], threshold),
 			{ rootMargin, threshold },
 		);
 		sharedIntersectionObservers.set(key, { observer, callbacks });
@@ -256,6 +255,14 @@ function removeSharedIntersectionObserver(
 	if (shared) {
 		shared.callbacks.delete(callback);
 		shared.observer.unobserve(target);
+		const entries = shared.observer.takeRecords();
+		if (entries.length) {
+			// Keep other targets' pending notifications tied to their current registrations.
+			const callbacks = [...shared.callbacks];
+			queueMicrotask(() =>
+				notifyIntersectionCallbacks(entries, callbacks, threshold),
+			);
+		}
 
 		// Clean up if no more callbacks
 		if (shared.callbacks.size === 0) {

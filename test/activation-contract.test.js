@@ -14,6 +14,8 @@ describe('activation lifecycle', () => {
 					this.observe = vi.fn();
 					this.unobserve = vi.fn();
 					this.disconnect = vi.fn();
+					this.records = [];
+					this.takeRecords = vi.fn(() => this.records.splice(0));
 					observers.push(this);
 				}
 			},
@@ -108,6 +110,53 @@ describe('activation lifecycle', () => {
 		expect(element.loaded).toBe(false);
 		intersect(observers[0], element);
 		expect(element.loaded).toBe(true);
+	});
+
+	it('discards queued records for a disconnected target without losing another target notification', async () => {
+		const first = createView();
+		const second = createView();
+		document.body.append(first, second);
+		const observer = observers[0];
+		observer.records.push(
+			...[first, second].map((target) => ({
+				target,
+				isIntersecting: true,
+				intersectionRatio: 1,
+			})),
+		);
+		first.remove();
+		document.body.append(first);
+		expect(observers).toHaveLength(1);
+		observer.notify(observer.takeRecords());
+		await Promise.resolve();
+		expect(first.loaded).toBe(false);
+		expect(first.shadowRoot.querySelector('img')).toBeNull();
+		expect(second.loaded).toBe(true);
+		intersect(observer, first);
+		expect(first.loaded).toBe(true);
+	});
+
+	it('does not deliver an in-flight batch to a registration created during that batch', () => {
+		const first = createView();
+		const second = createView();
+		first.addEventListener('lazy-img:loaded', () => {
+			second.remove();
+			document.body.append(second);
+		});
+		document.body.append(first, second);
+		const observer = observers[0];
+		observer.notify(
+			[first, second].map((target) => ({
+				target,
+				isIntersecting: true,
+				intersectionRatio: 1,
+			})),
+		);
+		expect(observers).toHaveLength(1);
+		expect(first.loaded).toBe(true);
+		expect(second.loaded).toBe(false);
+		intersect(observer, second);
+		expect(second.loaded).toBe(true);
 	});
 
 	it('replays pre-definition properties before rendering or qualifying', () => {

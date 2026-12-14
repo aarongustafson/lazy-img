@@ -251,3 +251,32 @@ test('upgrading a detached element replays every primitive property without acti
 	await expect(page.locator('#detached')).toHaveAttribute('loaded', '');
 	expect(await page.evaluate(() => window.detachedActivations)).toBe(1);
 });
+
+test('a shared observation batch cannot activate a target reconnected offscreen during delivery', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 800, height: 600 });
+	await page.evaluate(async () => {
+		await import(new URL('/define.js', location.href).href);
+		const images = ['first', 'second'].map((id, index) => {
+			const element = document.createElement('lazy-img');
+			element.id = id;
+			element.query = 'view';
+			element.src =
+				'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>';
+			element.style.cssText = `position:absolute;top:${index * 150}px;width:200px;height:100px`;
+			return element;
+		});
+		images[0].addEventListener('lazy-img:loaded', () => {
+			images[1].remove();
+			images[1].style.top = '2000px';
+			document.body.append(images[1]);
+		});
+		document.body.append(...images);
+	});
+	await expect(page.locator('#first')).toHaveAttribute('loaded', '');
+	await expect(page.locator('#second')).not.toHaveAttribute('loaded');
+	await expect(page.locator('#second img')).toHaveCount(0);
+	await page.locator('#second').scrollIntoViewIfNeeded();
+	await expect(page.locator('#second')).toHaveAttribute('loaded', '');
+});

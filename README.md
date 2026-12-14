@@ -693,8 +693,9 @@ Disconnection doesn’t remove an already-created image or reset its state.
 records the most recent size check and stays unchanged while disconnected;
 view mode doesn’t maintain it. These attributes are component-managed state,
 not author configuration. Queued intersections from an old connection can’t
-activate an image. Reconnection sets up observation again without repeating
-activation. See the [source](./lazy-img.js) for
+activate an image. Disconnecting one image preserves other images’ pending
+intersection notifications. Reconnection sets up observation again without
+repeating activation. See the [source](./lazy-img.js) for
 implementation details.
 
 ## Browser CI
