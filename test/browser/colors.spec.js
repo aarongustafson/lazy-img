@@ -4,6 +4,21 @@ import { test, expect } from '@playwright/test';
 import { expectNativeFocus, readDemoStyles } from './demo-fixture.js';
 
 test.beforeEach(async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('web-component-demo-tabs', 'off');
+	});
+	const tabsCDN =
+		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.2.0/';
+	await page.route(`${tabsCDN}**`, async (route) => {
+		const path = route.request().url().slice(tabsCDN.length);
+		expect(['define.js', 'tabbed-interface.js']).toContain(path);
+		await route.fulfill({
+			contentType: 'text/javascript',
+			body: await read(
+				`node_modules/@aarongustafson/tabbed-interface/${path}`,
+			),
+		});
+	});
 	await page.route(
 		'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/**',
 		(route) => route.abort(),

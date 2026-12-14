@@ -1,48 +1,64 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+    test:
+        runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [22.x, 24.x, 26.x]
+        strategy:
+            matrix:
+                node-version: [22.x, 24.x, 26.x]
 
-    steps:
-      - uses: actions/checkout@v6
+        steps:
+            - uses: actions/checkout@v6
 
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: "npm"
+            - name: Use Node.js ${{ matrix.node-version }}
+              uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+            - name: Install dependencies
+              run: npm ci
 
-      - name: Run linter
-        run: npm run lint
+            - name: Run linter
+              run: npm run lint
 
-      - name: Run tests
-        run: npm run test:run
+            - name: Run tests
+              run: npm run test:run
 
-      - name: Generate coverage report
-        run: npm run test:coverage
-        if: matrix.node-version == '22.x'
+            - name: Generate coverage report
+              run: npm run test:coverage
+              if: matrix.node-version == '22.x'
 
-      - name: Install browser engines
-        run: npx playwright install --with-deps chromium firefox webkit
-        if: matrix.node-version == '22.x'
+    browser:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        container:
+            image: mcr.microsoft.com/playwright:v1.65.0-noble
+            options: --init --ipc=host --user 1001
 
-      - name: Run browser regressions
-        run: npm run test:browser
-        if: matrix.node-version == '22.x'
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: '22.x'
+                  cache: 'npm'
+            - run: npm ci
+            - name: Check demo colors and keyboard focus
+              run: npm run test:browser -- --workers=1 --global-timeout=600000
+            - name: Preserve browser failure evidence
+              if: failure()
+              uses: actions/upload-artifact@v5
+              with:
+                  name: browser-failure-evidence
+                  path: test-results/
+                  retention-days: 7

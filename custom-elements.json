@@ -8,7 +8,7 @@
 			"declarations": [
 				{
 					"kind": "class",
-					"description": "Web component that enables you to lazy load an image based on screen size",
+					"description": "Conditionally activates an image based on size or visibility. Generates no user-facing strings; authors supply alt text. Activation does not report network success.",
 					"name": "LazyImgElement",
 					"cssProperties": [
 						{
@@ -20,14 +20,168 @@
 							"description": "Named media query identifier (set at :root level via media queries)"
 						}
 					],
-					"members": [],
+					"members": [
+						{
+							"kind": "field",
+							"name": "src",
+							"type": { "text": "string | null" },
+							"attribute": "src",
+							"reflects": true,
+							"default": "null",
+							"description": "Authored source. Source changes after activation wait for a later render."
+						},
+						{
+							"kind": "field",
+							"name": "alt",
+							"type": { "text": "string" },
+							"attribute": "alt",
+							"reflects": true,
+							"default": "''",
+							"description": "Authored alternative text, passed literally to the image. Updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "srcset",
+							"type": { "text": "string | null" },
+							"attribute": "srcset",
+							"reflects": true,
+							"default": "null",
+							"description": "Authored responsive sources. Changes after activation wait for a later render."
+						},
+						{
+							"kind": "field",
+							"name": "sizes",
+							"type": { "text": "string | null" },
+							"attribute": "sizes",
+							"reflects": true,
+							"default": "null",
+							"description": "Authored responsive sizes. Changes after activation wait for a later render."
+						},
+						{
+							"kind": "field",
+							"name": "width",
+							"type": { "text": "string | null" },
+							"attribute": "width",
+							"reflects": true,
+							"default": "null",
+							"description": "Authored intrinsic width; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "height",
+							"type": { "text": "string | null" },
+							"attribute": "height",
+							"reflects": true,
+							"default": "null",
+							"description": "Authored intrinsic height; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "loading",
+							"type": { "text": "string | null" },
+							"attribute": "loading",
+							"reflects": true,
+							"default": "null",
+							"description": "Native loading hint, not component loading state; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "decoding",
+							"type": { "text": "string | null" },
+							"attribute": "decoding",
+							"reflects": true,
+							"default": "null",
+							"description": "Native decoding hint; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "fetchPriority",
+							"type": { "text": "string | null" },
+							"attribute": "fetchpriority",
+							"reflects": true,
+							"default": "null",
+							"description": "Native fetch priority hint; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "crossOrigin",
+							"type": { "text": "string | null" },
+							"attribute": "crossorigin",
+							"reflects": true,
+							"default": "null",
+							"description": "Native CORS setting; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "referrerPolicy",
+							"type": { "text": "string | null" },
+							"attribute": "referrerpolicy",
+							"reflects": true,
+							"default": "null",
+							"description": "Native referrer policy; updates the existing image."
+						},
+						{
+							"kind": "field",
+							"name": "minInlineSize",
+							"type": { "text": "string | null" },
+							"attribute": "min-inline-size",
+							"reflects": true,
+							"default": "null",
+							"description": "Authored size condition. Ignored in view mode; does not reset activation."
+						},
+						{
+							"kind": "field",
+							"name": "namedBreakpoints",
+							"type": { "text": "string | null" },
+							"attribute": "named-breakpoints",
+							"reflects": true,
+							"default": "null",
+							"description": "Comma-separated named size conditions; takes precedence over minInlineSize. Ignored in view mode."
+						},
+						{
+							"kind": "field",
+							"name": "query",
+							"type": { "text": "string" },
+							"attribute": "query",
+							"reflects": true,
+							"default": "'container'",
+							"description": "Authored query mode, configured before connection. Not a live mode-switch command."
+						},
+						{
+							"kind": "field",
+							"name": "viewRangeStart",
+							"type": { "text": "string" },
+							"attribute": "view-range-start",
+							"reflects": true,
+							"default": "'entry 0%'",
+							"description": "Authored intersection threshold or preload margin, read on connection. Invalid values warn and use entry 0%."
+						},
+						{
+							"kind": "field",
+							"name": "loaded",
+							"type": { "text": "boolean" },
+							"attribute": "loaded",
+							"readonly": true,
+							"default": "false",
+							"description": "Presence of the component-managed activation attribute. Not network success; retained on failure or disconnection."
+						},
+						{
+							"kind": "field",
+							"name": "qualifies",
+							"type": { "text": "boolean" },
+							"attribute": "qualifies",
+							"readonly": true,
+							"default": "false",
+							"description": "Presence of the latest component-managed size qualification attribute. Not maintained in view mode; retained while disconnected."
+						}
+					],
 					"events": [
 						{
 							"name": "lazy-img:loaded",
 							"type": {
-								"text": "CustomEvent"
+								"text": "CustomEvent<{ src: string }>"
 							},
-							"description": "Dispatched when the image has been loaded"
+							"description": "Host notification after activation, loaded state, and image creation. Detail.src is the authored source, not a responsive candidate. Bubbles: true; composed: true; cancelable: false. Once per activation, including connection or later qualifying size/intersection. Reconnection does not repeat it, but legacy query changes after activation can reactivate and repeat it. Does not report download or decoding success; no custom network error event."
 						}
 					],
 					"attributes": [
@@ -141,7 +295,7 @@
 							"type": {
 								"text": "boolean"
 							},
-							"description": "Reflects whether the image has been loaded (read-only, set by component)"
+							"description": "Reflects image activation, not network success (read-only, set by component)"
 						},
 						{
 							"name": "qualifies",
@@ -162,6 +316,59 @@
 				{
 					"kind": "js",
 					"name": "LazyImgElement",
+					"declaration": {
+						"name": "LazyImgElement",
+						"module": "lazy-img.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "index.js",
+			"declarations": [],
+			"exports": [
+				{
+					"kind": "js",
+					"name": "LazyImgElement",
+					"declaration": {
+						"name": "LazyImgElement",
+						"module": "lazy-img.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "define.js",
+			"declarations": [
+				{
+					"kind": "function",
+					"name": "defineLazyImg",
+					"description": "Registers the class if the tag is absent. Returns false without a browser registry, otherwise true. Importing this module also calls the helper with its default tag. Native registry errors propagate.",
+					"parameters": [
+						{
+							"name": "tagName",
+							"type": { "text": "string" },
+							"default": "'lazy-img'",
+							"optional": true
+						}
+					],
+					"return": { "type": { "text": "boolean" } }
+				}
+			],
+			"exports": [
+				{
+					"kind": "js",
+					"name": "defineLazyImg",
+					"declaration": {
+						"name": "defineLazyImg",
+						"module": "define.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "lazy-img",
 					"declaration": {
 						"name": "LazyImgElement",
 						"module": "lazy-img.js"

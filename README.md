@@ -40,7 +40,7 @@ to hide it if appropriate; CSS hiding doesn’t undo a request.
 
 - **[Container Queries](#container-query-default)**: Load images based on container width (default)
 - **[Media Queries](#media-query)**: Load images based on viewport width
-- **[View-Based Loading](#view-mode-intersectionobserver)**: Create images after intersecting observer notifications, with the limitations below
+- **[View-Based Loading](#view-mode-intersectionobserver)**: Create each image after its own intersection threshold is met
 - **[Named Breakpoints](#named-breakpoints)**: Support for named breakpoints via CSS custom properties
 - **[Responsive Images](#responsive-images)**: Full support for `srcset` and `sizes`
 - **Resize handling**: Size checks run after a 150ms delay
@@ -82,7 +82,8 @@ defineLazyImg();
 
 Importing `define.js` also calls `defineLazyImg()`. The helper skips an existing
 definition and returns `true` when a custom-element registry is available,
-or `false` otherwise.
+or `false` otherwise. Native registry errors still throw, including invalid tag
+names or attempting to register the same class under a second name.
 
 You can also include the guarded script from HTML:
 
@@ -185,14 +186,15 @@ The `view-range-start` attribute accepts this subset of scroll-driven animation 
 - `"entry -Xpx"` expands the observer’s bottom margin by X pixels.
 - Invalid values warn in the console and fall back to `"entry 0%"`.
 
-**Current limitation:** The callback checks `isIntersecting`, not the intersection
-ratio. Elements with the same observer settings also share callbacks: an
-intersecting notification for one can create the others’ images. These settings
-aren’t a guarantee of per-image visibility or request timing.
+Each image waits for its own intersecting notification and the configured
+visible fraction, including the observer’s initial notification. Images with
+the same settings share an observer, but one image’s intersection doesn’t
+activate another. These conditions control creation, not when the browser
+finishes fetching or decoding an image.
 
 View mode ignores `min-inline-size` and `named-breakpoints`, doesn’t set
-`qualifies`, and stops observing after its creation callback. The image remains
-after it leaves the viewport.
+`qualifies`, and stops observing after activation. Without a `src`, it keeps
+watching for a later intersection. The image remains after it leaves the viewport.
 
 ### Responsive Images
 
@@ -294,7 +296,7 @@ conditions are specified; view mode waits for an observer notification.
 
 | Attribute   | Type    | Description                                                                            |
 | ----------- | ------- | -------------------------------------------------------------------------------------- |
-| `loaded`    | Boolean | The component has created the image; not download completion or success                |
+| `loaded`    | Boolean | The component has activated the image; not download completion or success              |
 | `qualifies` | Boolean | Reflects whether element currently meets conditions to display (not used in view mode) |
 
 ### Query Types
@@ -310,6 +312,22 @@ use `minInlineSize`, `namedBreakpoints`, and `viewRangeStart`; the image propert
 include `fetchPriority`, `crossOrigin`, and `referrerPolicy`. Other names stay
 the same. `loaded` and `qualifies` are read-only booleans. See the
 [declarations](./lazy-img.d.ts) for the complete list.
+
+Getters return authored attribute strings, not normalized native-image values.
+Missing attributes return `null`, except `alt` (`""`), `query` (`"container"`),
+and `viewRangeStart` (`"entry 0%"`). Assigning `null` or `undefined` removes an
+attribute; other values are stringified. Empty strings remain authored values.
+Invalid view ranges warn and use the default observer settings without changing
+the getter. Invalid `min-inline-size` values warn and don’t qualify; named
+breakpoints take precedence over a numeric size condition.
+
+Set properties before definition if needed: the component replays them through
+its setters during upgrade, including `customElements.upgrade(element)` while
+detached. Getters and attributes are synchronized immediately, without own
+properties shadowing the accessors. Later detached assignments also reflect,
+but don’t create or activate an image. Connection checks for shadowing again
+before rendering or checking conditions. In view mode, configuration callbacks
+don’t bypass intersection.
 
 After creation, changing `src`, `srcset`, or `sizes` doesn’t update the image
 immediately. Other image attributes update the existing image; a later render
@@ -327,7 +345,13 @@ The component has no additional documented instance methods.
 | ----------------- | ----------------- | ---------------------------------------------------------- |
 | `lazy-img:loaded` | `{ src: string }` | Fired after image creation, not after download or decoding |
 
-The event bubbles and crosses shadow boundaries. `src` is the authored source,
+The host dispatches this noncancelable event after updating `loaded` and creating
+the shadow image. Activation can happen during connection or a later qualifying
+size/intersection notification. Reconnection and ordinary size/intersection
+notifications don’t repeat it. For compatibility,
+changing `query` after activation can reactivate the image and repeat the event;
+it isn’t a supported live mode-switch command. The event bubbles and crosses
+shadow boundaries. `src` is the authored source,
 not necessarily the responsive candidate selected by the browser. Neither this
 event nor `loaded` confirms that a request succeeded; `loading="lazy"` may defer
 the actual fetch even after creation. Listen to the shadow image’s native
@@ -660,13 +684,31 @@ Key differences:
 Size checks run 150ms after the most recent resize notification. Elements with
 the same parent share a ResizeObserver; media-mode elements share a window
 resize listener. View-mode elements with matching settings share an
-IntersectionObserver, subject to the [view-mode limitation](#view-mode-intersectionobserver).
+IntersectionObserver, with each callback checking its own target.
 
 On disconnection, the component removes its callbacks and pending size-check
 timer. Shared observers and listeners are removed when no callbacks remain.
 Disconnection doesn’t remove an already-created image or reset its state.
-Reconnection sets up observation again. See the [source](./lazy-img.js) for
+`loaded` starts false and records activation, not network success. `qualifies`
+records the most recent size check and stays unchanged while disconnected;
+view mode doesn’t maintain it. These attributes are component-managed state,
+not author configuration. Queued intersections from an old connection can’t
+activate an image. Disconnecting one image preserves other images’ pending
+intersection notifications. Reconnection sets up observation again without
+repeating activation. See the [source](./lazy-img.js) for
 implementation details.
+
+## Browser CI
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 ## License
 
