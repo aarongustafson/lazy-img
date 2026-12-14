@@ -1,5 +1,5 @@
 /**
- * LazyImgElement - Web component that enables you tolazy load an image based on screen size
+ * LazyImgElement - Conditionally activates an image based on size or visibility.
  *
  * @element lazy-img
  *
@@ -18,10 +18,10 @@
  * @attr {string} named-breakpoints - Comma-separated list of named breakpoints (reads from --lazy-img-mq CSS custom property)
  * @attr {string} query - Query type: "container" (default), "media", or "view" for IntersectionObserver
  * @attr {string} view-range-start - When to load in view mode: "entry X%" for threshold or "entry -Xpx" for preload margin (default: "entry 0%")
- * @attr {boolean} loaded - Reflects whether the image has been loaded (read-only, set by component)
+ * @attr {boolean} loaded - Reflects image activation, not network success (read-only, set by component)
  * @attr {boolean} qualifies - Reflects whether element currently meets conditions to display (read-only, set by component, not used in view mode)
  *
- * @fires lazy-img:loaded - Dispatched when the image has been loaded
+ * @fires {CustomEvent<{src: string}>} lazy-img:loaded - Dispatched after activation with the authored source; bubbles, composed, not cancelable. Does not report network success.
  *
  * @cssprop --lazy-img-display - Display mode (default: block)
  * @cssprop --lazy-img-mq - Named media query identifier (set at :root level via media queries)
@@ -220,7 +220,10 @@ function getSharedIntersectionObserver(rootMargin, threshold) {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
+					if (
+						entry.isIntersecting &&
+						entry.intersectionRatio >= threshold
+					) {
 						// Call all registered callbacks for this observer
 						callbacks.forEach((callback) => callback(entry));
 					}
@@ -356,14 +359,14 @@ export class LazyImgElement extends HTMLElement {
 
 	/**
 	 * Gathers all img-specific attributes from the host element
-	 * @returns {Object} Object with attribute names as keys and escaped values
+	 * @returns {Object} Object with attribute names as keys and authored values
 	 */
 	_getImgAttributes() {
 		const attrs = {};
 		for (const attr of LazyImgElement.IMG_ATTRIBUTES) {
 			const value = this.getAttribute(attr);
 			if (value !== null) {
-				attrs[attr] = LazyImgElement.escapeHtml(value);
+				attrs[attr] = value;
 			} else if (attr === 'alt') {
 				// Always include alt attribute for accessibility, default to empty string
 				attrs.alt = '';
@@ -406,18 +409,19 @@ export class LazyImgElement extends HTMLElement {
 	}
 
 	connectedCallback() {
+		this._cleanupResizeWatcher();
+		this._upgradingProperties = true;
 		this._upgradeReflectedProperties();
+		this._upgradingProperties = false;
 		// Initialize cached attribute values
 		this._namedBreakpoints = this.namedBreakpoints;
 		this._minInlineSize = this.minInlineSize;
 		this._queryType = this.query;
 
 		// Parse and cache breakpoints array to avoid repeated splitting
-		if (this._namedBreakpoints) {
-			this._parsedBreakpoints = this._namedBreakpoints
-				.split(',')
-				.map((bp) => bp.trim());
-		}
+		this._parsedBreakpoints = this._namedBreakpoints
+			? this._namedBreakpoints.split(',').map((bp) => bp.trim())
+			: null;
 
 		this.render();
 		this._setupResizeWatcher();
@@ -442,6 +446,10 @@ export class LazyImgElement extends HTMLElement {
 				this._queryType = this.query;
 			}
 
+			if (!this.isConnected || this._upgradingProperties) {
+				return;
+			}
+
 			// If already loaded and it's a source attribute change, don't allow it
 			if (
 				this._loaded &&
@@ -463,8 +471,14 @@ export class LazyImgElement extends HTMLElement {
 			this.render();
 			// Reset and recheck if configuration changed
 			if (LazyImgElement.CONFIG_ATTRIBUTES.includes(name)) {
+				const reactivating = this._loaded && name === 'query';
 				this._loaded = false;
-				this._checkAndLoad();
+				if (reactivating && this._queryType === 'view') {
+					// Preserve legacy query-change notifications after activation.
+					this._loadImage();
+				} else {
+					this._checkAndLoad();
+				}
 			}
 		}
 	}
@@ -473,6 +487,9 @@ export class LazyImgElement extends HTMLElement {
 		const queryType = this._queryType;
 
 		if (queryType === 'view') {
+			if (this._loaded) {
+				return;
+			}
 			// Use shared IntersectionObserver for view-based loading
 			const viewRangeStart = this.viewRangeStart;
 			const { rootMargin, threshold } = parseViewRange(viewRangeStart);
@@ -481,18 +498,29 @@ export class LazyImgElement extends HTMLElement {
 			this._intersectionConfig = { rootMargin, threshold };
 
 			// Create callback for this instance - load once and unobserve
-			this._intersectionCallback = (entry) => {
+			const callback = (entry) => {
+				if (
+					entry.target !== this ||
+					this._intersectionCallback !== callback ||
+					!this.isConnected
+				) {
+					return;
+				}
 				this._loadImage();
+				if (!this._loaded || this._intersectionCallback !== callback) {
+					return;
+				}
 				// Cleanup after loading
 				removeSharedIntersectionObserver(
 					rootMargin,
 					threshold,
 					this,
-					this._intersectionCallback,
+					callback,
 				);
 				this._intersectionCallback = null;
 				this._intersectionConfig = null;
 			};
+			this._intersectionCallback = callback;
 
 			// Register with shared observer
 			const shared = getSharedIntersectionObserver(rootMargin, threshold);
@@ -659,6 +687,9 @@ export class LazyImgElement extends HTMLElement {
 	}
 
 	_checkAndLoad() {
+		if (!this.isConnected || this._queryType === 'view') {
+			return;
+		}
 		// Check if should load (this also updates qualifies)
 		if (this._shouldLoad()) {
 			this._loadImage();
@@ -666,6 +697,9 @@ export class LazyImgElement extends HTMLElement {
 	}
 
 	_loadImage() {
+		if (!this.isConnected || this._loaded) {
+			return;
+		}
 		const src = this.getAttribute('src');
 		if (!src) {
 			return;

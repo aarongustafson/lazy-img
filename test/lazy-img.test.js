@@ -451,23 +451,27 @@ describe('LazyImgElement', () => {
 		});
 	});
 
-	describe('HTML escaping', () => {
-		it('should escape HTML in src attribute', () => {
+	describe('Literal image attributes', () => {
+		it('should not parse HTML in src attribute', () => {
 			element.setAttribute(
 				'src',
 				'test.jpg"><script>alert("xss")</script>',
 			);
 
-			const shadowHTML = element.shadowRoot.innerHTML;
-			expect(shadowHTML).not.toContain('<script>');
+			expect(element.shadowRoot.querySelector('script')).toBeNull();
+			expect(
+				element.shadowRoot.querySelector('img').getAttribute('src'),
+			).toBe(element.src);
 		});
 
-		it('should escape HTML in alt attribute', () => {
+		it('should not parse HTML in alt attribute', () => {
 			element.setAttribute('src', 'test.jpg');
 			element.setAttribute('alt', '<script>alert("xss")</script>');
 
-			const shadowHTML = element.shadowRoot.innerHTML;
-			expect(shadowHTML).not.toContain('<script>');
+			expect(element.shadowRoot.querySelector('script')).toBeNull();
+			expect(element.shadowRoot.querySelector('img').alt).toBe(
+				element.alt,
+			);
 		});
 	});
 
