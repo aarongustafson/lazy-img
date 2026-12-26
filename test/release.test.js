@@ -5,6 +5,7 @@ import {
 	mkdtemp,
 	readFile,
 	rm,
+	stat,
 	symlink,
 	writeFile,
 } from 'node:fs/promises';
@@ -73,8 +74,10 @@ it('updates authored ESM pins and regenerates both demo imports without changing
 			cwd: root,
 		});
 		await expect(
-			readFile(join(root, '_site/node_modules/package.json')),
-		).rejects.toThrow();
+			stat(join(root, '_site/node_modules')),
+		).rejects.toMatchObject({
+			code: 'ENOENT',
+		});
 		expect(
 			await readFile(join(root, '_site/examples/assets/sample.svg')),
 		).toEqual(await readFile('examples/assets/sample.svg'));
