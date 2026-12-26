@@ -1,0 +1,16 @@
+{
+	"id": "view-half",
+	"title": "Threshold-Based (entry 50%)",
+	"description": "view-half/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Threshold-Based (entry 50%) code 6",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "view-half/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [{ "file": "view-half/source.html", "language": "html" }]
+}

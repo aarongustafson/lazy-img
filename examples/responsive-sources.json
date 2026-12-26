@@ -1,0 +1,15 @@
+{
+	"id": "responsive-sources",
+	"title": "srcset with sizes",
+	"description": "responsive-sources/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "srcset with sizes code 8", "live": "Live example" },
+	"live": {
+		"html": "responsive-sources/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "responsive-sources/source.html", "language": "html" }
+	]
+}

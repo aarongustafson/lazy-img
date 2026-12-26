@@ -1,0 +1,13 @@
+{
+	"id": "failure-example",
+	"title": "Optional image download failure",
+	"description": "failure-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Optional image download failure code 12",
+		"live": "Live example"
+	},
+	"live": { "html": "failure-example/live.html" },
+	"sources": [{ "file": "failure-example/source.html", "language": "html" }]
+}

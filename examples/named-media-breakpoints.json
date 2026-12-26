@@ -1,0 +1,21 @@
+{
+	"id": "named-media-breakpoints",
+	"title": "Example with Named Breakpoints",
+	"description": "named-media-breakpoints/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example with Named Breakpoints code 9",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "named-media-breakpoints/live.html",
+		"styles": ["named-media-breakpoints/styles.css"],
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "named-media-breakpoints/styles.css", "language": "css" },
+		{ "file": "named-media-breakpoints/source.html", "language": "html" }
+	],
+	"storybook": false
+}

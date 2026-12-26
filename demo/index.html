@@ -40,7 +40,7 @@
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -52,7 +52,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -63,7 +63,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -77,9 +77,8 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
-
 			<noscript
 				><p class="note">
 					JavaScript is unavailable. Optional images stay unloaded;
@@ -87,7 +86,7 @@
 					standard image for essential content.
 				</p></noscript
 			>
-			<!-- Basic Example -->
+
 			<section class="demo-section" id="basic-example">
 				<h2>Basic Example</h2>
 				<p>
@@ -102,9 +101,9 @@
 					<code>lazy-img</code> adds conditions before creating an
 					image; it’s not a replacement for essential native images.
 				</p>
-
-				<div class="demo-section" id="basic-usage">
+				<section class="demo-section" id="basic-usage">
 					<h3>Basic Usage</h3>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -115,27 +114,27 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Basic Usage code 1"
 									tabindex="0"
+									aria-label="Basic Usage code 1"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<lazy-img
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									alt="Mountain trail at sunrise illustration"
 								>
 								</lazy-img>
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Container Query Example -->
 			<section class="demo-section" id="container-query-example">
 				<h2>Container Query Example (Default)</h2>
 				<p>
@@ -152,14 +151,14 @@
 					hits the threshold. On narrow screens, the available space
 					may be below that threshold; use a wider window.
 				</p>
-
-				<div class="demo-section" id="container-300">
+				<section class="demo-section" id="container-300">
 					<h3>Small Container (min-inline-size: 300px)</h3>
 					<p>
 						<strong>Widen this container to 300px</strong> to create
 						the image. It starts at 200px. Once created, the image
 						remains if you shrink the container again.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -170,12 +169,14 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Small Container (min-inline-size: 300px) code 2"
 									tabindex="0"
+									aria-label="Small Container (min-inline-size: 300px) code 2"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  min-inline-size="300"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  min-inline-size=&quot;300&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -213,7 +214,7 @@
 										/ Min: 300px
 									</div>
 									<lazy-img
-										src="./sample.svg"
+										src="../examples/assets/sample.svg"
 										alt="Mountain trail at sunrise illustration"
 										min-inline-size="300"
 									>
@@ -222,14 +223,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="container-500">
+				</section>
+				<section class="demo-section" id="container-500">
 					<h3>Medium Container (min-inline-size: 500px)</h3>
 					<p>
 						👉 <strong>Widen this container to 500px</strong> to
 						trigger the image load.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -240,12 +241,14 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Medium Container (min-inline-size: 500px) code 3"
 									tabindex="0"
+									aria-label="Medium Container (min-inline-size: 500px) code 3"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  min-inline-size="500"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  min-inline-size=&quot;500&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -283,7 +286,7 @@
 										/ Min: 500px
 									</div>
 									<lazy-img
-										src="./sample.svg"
+										src="../examples/assets/sample.svg"
 										alt="Mountain trail at sunrise illustration"
 										min-inline-size="500"
 									>
@@ -292,10 +295,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Media Query Example -->
 			<section class="demo-section" id="media-query-example">
 				<h2>Media Query Example</h2>
 				<p>
@@ -309,9 +310,9 @@
 					the effect. The image loads when the viewport reaches 768px
 					wide.
 				</p>
-
-				<div class="demo-section" id="viewport-768">
+				<section class="demo-section" id="viewport-768">
 					<h3>Viewport Width Check (min-inline-size: 768px)</h3>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -322,19 +323,21 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Viewport Width Check (min-inline-size: 768px) code 4"
 									tabindex="0"
+									aria-label="Viewport Width Check (min-inline-size: 768px) code 4"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  min-inline-size="768"
-  query="media"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  min-inline-size=&quot;768&quot;
+  query=&quot;media&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<lazy-img
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									alt="Mountain trail at sunrise illustration"
 									min-inline-size="768"
 									query="media"
@@ -350,10 +353,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- View Mode Example -->
 			<section class="demo-section" id="view-mode-example">
 				<h2>View Mode (Scroll-Based Loading)</h2>
 				<p>
@@ -376,14 +377,14 @@
 						>view-mode reference</a
 					>.
 				</p>
-
-				<div class="demo-section" id="view-entry">
+				<section class="demo-section" id="view-entry">
 					<h3>Basic View Mode (default: entry 0%)</h3>
 					<p>
 						The default setting uses a zero intersection threshold.
 						After creation, the image remains when it leaves the
 						viewport.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -394,12 +395,14 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Basic View Mode (default: entry 0%) code 5"
 									tabindex="0"
+									aria-label="Basic View Mode (default: entry 0%) code 5"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  query="view"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  query=&quot;view&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -420,7 +423,7 @@
 								</div>
 								<lazy-img
 									id="view-demo-1"
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									alt="Mountain trail at sunrise illustration"
 									query="view"
 								>
@@ -434,9 +437,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="view-half">
+				</section>
+				<section class="demo-section" id="view-half">
 					<h3>Threshold-Based (entry 50%)</h3>
 					<p>
 						Set <code>view-range-start="entry 50%"</code> to wait
@@ -444,6 +446,7 @@
 						minimum height below gives the observer a box to measure
 						before the image exists.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -454,14 +457,16 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Threshold-Based (entry 50%) code 6"
 									tabindex="0"
+									aria-label="Threshold-Based (entry 50%) code 6"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  query="view"
-  view-range-start="entry 50%"
-  style="min-block-size: 200px"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  query=&quot;view&quot;
+  view-range-start=&quot;entry 50%&quot;
+  style=&quot;min-block-size: 200px&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -482,7 +487,7 @@
 								</div>
 								<lazy-img
 									id="view-demo-2"
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									alt="Mountain trail at sunrise illustration"
 									query="view"
 									view-range-start="entry 50%"
@@ -498,14 +503,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="view-preload">
+				</section>
+				<section class="demo-section" id="view-preload">
 					<h3>Preload Before Visible (entry -200px)</h3>
 					<p>
 						Set <code>view-range-start="entry -200px"</code> to
 						expand the observer’s bottom margin by 200px.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -516,13 +521,15 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Preload Before Visible (entry -200px) code 7"
 									tabindex="0"
+									aria-label="Preload Before Visible (entry -200px) code 7"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  query="view"
-  view-range-start="entry -200px"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  query=&quot;view&quot;
+  view-range-start=&quot;entry -200px&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -543,7 +550,7 @@
 								</div>
 								<lazy-img
 									id="view-demo-3"
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									alt="Mountain trail at sunrise illustration"
 									query="view"
 									view-range-start="entry -200px"
@@ -558,24 +565,22 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Responsive Images -->
 			<section class="demo-section" id="responsive-images">
 				<h2>Responsive Images with srcset and sizes</h2>
 				<p>
 					Pass <code>srcset</code> and <code>sizes</code> to the
 					created image so the browser can select a source.
 				</p>
-
-				<div class="demo-section" id="responsive-sources">
+				<section class="demo-section" id="responsive-sources">
 					<h3>srcset with sizes</h3>
 					<p>
 						👉 <strong>Widen this container to 400px</strong> to
 						load the responsive image. Once loaded, the browser
 						chooses the appropriate size from srcset.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -586,18 +591,20 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="srcset with sizes code 8"
 									tabindex="0"
+									aria-label="srcset with sizes code 8"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  src="./sample.svg"
-  srcset="./sample-small.svg 400w,
-          ./sample.svg 800w,
-          ./sample-large.svg 1200w"
-  sizes="(max-width: 600px) 400px,
+  src=&quot;../examples/assets/sample.svg&quot;
+  srcset=&quot;../examples/assets/sample-small.svg 400w,
+          ../examples/assets/sample.svg 800w,
+          ../examples/assets/sample-large.svg 1200w&quot;
+  sizes=&quot;(max-width: 600px) 400px,
          (max-width: 1000px) 800px,
-         1200px"
-  alt="Mountain trail at sunrise illustration"
-  min-inline-size="400"&gt;</mark>
+         1200px&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  min-inline-size=&quot;400&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -635,10 +642,10 @@
 										/ Min: 400px
 									</div>
 									<lazy-img
-										src="./sample.svg"
-										srcset="./sample-small.svg 400w,
-									        ./sample.svg 800w,
-									        ./sample-large.svg 1200w"
+										src="../examples/assets/sample.svg"
+										srcset="../examples/assets/sample-small.svg 400w,
+									        ../examples/assets/sample.svg 800w,
+									        ../examples/assets/sample-large.svg 1200w"
 										sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px"
 										alt="Mountain trail at sunrise illustration"
 										min-inline-size="400"
@@ -648,10 +655,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Named Breakpoints Example -->
 			<section class="demo-section" id="named-breakpoints">
 				<h2>Named Breakpoints (CSS Custom Property)</h2>
 				<p>
@@ -660,14 +665,14 @@
 					different values at different media queries, and images will
 					load when the breakpoint name matches.
 				</p>
-
-				<div class="demo-section" id="named-media-breakpoints">
+				<section class="demo-section" id="named-media-breakpoints">
 					<h3>Example with Named Breakpoints</h3>
 					<p>
 						This demo sets <code>--lazy-img-mq</code> via CSS media
 						queries. Try resizing your browser window to see
 						different breakpoint values.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -678,29 +683,33 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Example with Named Breakpoints code 9"
 									tabindex="0"
+									aria-label="Example with Named Breakpoints code 9"
+									data-language="html"
 								><code>&lt;style&gt;
-  :root:has(body[data-demo-example="index"]) {
-    <mark>--lazy-img-mq: small;</mark>
+<mark>:root:has(body[data-demo-example='index']) {
+  --lazy-img-mq: small;
+}
+
+@media (min-width: 768px) {
+  :root:has(body[data-demo-example='index']) {
+    --lazy-img-mq: medium;
   }
-  @media (min-width: 768px) {
-    :root:has(body[data-demo-example="index"]) {
-      <mark>--lazy-img-mq: medium;</mark>
-    }
+}
+
+@media (min-width: 1024px) {
+  :root:has(body[data-demo-example='index']) {
+    --lazy-img-mq: large;
   }
-  @media (min-width: 1024px) {
-    :root:has(body[data-demo-example="index"]) {
-      <mark>--lazy-img-mq: large;</mark>
-    }
-  }
+}</mark>
 &lt;/style&gt;
 
 <mark>&lt;lazy-img
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  named-breakpoints="medium, large"
-  query="media"&gt;</mark>
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  named-breakpoints=&quot;medium, large&quot;
+  query=&quot;media&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -722,7 +731,7 @@
 									>
 								</p>
 								<lazy-img
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									alt="Mountain trail at sunrise illustration"
 									named-breakpoints="medium, large"
 									query="media"
@@ -731,10 +740,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Events -->
 			<section class="demo-section" id="events">
 				<h2>Events</h2>
 				<p>
@@ -745,13 +752,13 @@
 					<code>loading="lazy"</code> hint can defer the fetch
 					further.
 				</p>
-
-				<div class="demo-section" id="request-event">
+				<section class="demo-section" id="request-event">
 					<h3>Event Example</h3>
 					<p>
 						👉 <strong>Widen this container to 350px</strong> to
 						trigger the load event.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -762,20 +769,23 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Event Example code 10"
 									tabindex="0"
+									aria-label="Event Example code 10"
+									data-language="html"
 								><code><mark>&lt;lazy-img
-  id="event-demo"
-  src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"
-  min-inline-size="350"&gt;</mark>
+  id=&quot;event-demo&quot;
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+  min-inline-size=&quot;350&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark>
 
-&lt;script&gt;
-document.getElementById('event-demo')
-  <mark>.addEventListener('lazy-img:loaded', (e) => {</mark>
-    console.log('Image created; request may begin:', <mark>e.detail.src</mark>);
-  });
+&lt;script type="module"&gt;
+<mark>document
+  .getElementById('event-demo')
+  .addEventListener('lazy-img:loaded', (e) =&gt; {
+    console.log('Image created; request may begin:', e.detail.src);
+  });</mark>
 &lt;/script&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -814,7 +824,7 @@ document.getElementById('event-demo')
 									</div>
 									<lazy-img
 										id="event-demo"
-										src="./sample.svg"
+										src="../examples/assets/sample.svg"
 										alt="Mountain trail at sunrise illustration"
 										min-inline-size="350"
 									>
@@ -829,10 +839,8 @@ document.getElementById('event-demo')
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- State Attributes Example -->
 			<section class="demo-section" id="state-attributes">
 				<h2>State Attributes</h2>
 				<p>
@@ -843,8 +851,7 @@ document.getElementById('event-demo')
 					conditions to show?). These allow you to control visibility
 					with CSS.
 				</p>
-
-				<div class="demo-section" id="state-visibility">
+				<section class="demo-section" id="state-visibility">
 					<h3>Controlling Visibility</h3>
 					<p>
 						Widen this container to 400px, then shrink it. This
@@ -864,21 +871,22 @@ document.getElementById('event-demo')
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Controlling Visibility code 11"
 									tabindex="0"
+									aria-label="Controlling Visibility code 11"
+									data-language="html"
 								><code>&lt;style&gt;
-  /* Hide created images that don't qualify in this example */
-  <mark>#state-demo-container lazy-img[loaded]:not([qualifies])</mark> {
-    display: none;
-  }
-
+<mark>/* Hide created images that don't qualify in this example */
+#state-demo-container lazy-img[loaded]:not([qualifies]) {
+  display: none;
+}</mark>
 &lt;/style&gt;
 
-&lt;div id="state-demo-container"&gt;
+&lt;div id=&quot;state-demo-container&quot;&gt;
   <mark>&lt;lazy-img
-    src="./sample.svg"
-    alt="Mountain trail at sunrise illustration"
-    min-inline-size="400"&gt;</mark>
+    src=&quot;../examples/assets/sample.svg&quot;
+    alt=&quot;Mountain trail at sunrise illustration&quot;
+    min-inline-size=&quot;400&quot;
+  &gt;</mark>
   <mark>&lt;/lazy-img&gt;</mark>
 &lt;/div&gt;</code></pre>
 							</micro-lighter>
@@ -918,7 +926,7 @@ document.getElementById('event-demo')
 									</div>
 									<lazy-img
 										id="state-demo-img"
-										src="./sample.svg"
+										src="../examples/assets/sample.svg"
 										alt="Mountain trail at sunrise illustration"
 										min-inline-size="400"
 									>
@@ -934,9 +942,8 @@ document.getElementById('event-demo')
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
 			<section class="demo-section" id="failure-example">
 				<h2>Optional image download failure</h2>
 				<p>
@@ -944,6 +951,7 @@ document.getElementById('event-demo')
 					<code>loaded</code> is set. This intentionally missing image
 					keeps an authored description and recovery link available.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -954,13 +962,13 @@ document.getElementById('event-demo')
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Optional image download failure code 12"
 								tabindex="0"
-							><code><mark>&lt;lazy-img src="./missing-image.jpg"
-  alt="Mountain trail at sunrise"&gt;&lt;/lazy-img&gt;</mark>
-&lt;p&gt;If the image is unavailable:
-  mountain trail at sunrise.
-  &lt;a href="./sample.svg"&gt;Open an alternative image&lt;/a&gt;.
+								aria-label="Optional image download failure code 12"
+								data-language="html"
+							><code><mark>&lt;lazy-img src=&quot;./missing-image.jpg&quot; alt=&quot;Mountain trail at sunrise&quot;&gt;&lt;/lazy-img&gt;</mark>
+&lt;p&gt;
+  If the image is unavailable: mountain trail at sunrise.
+  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;Open an alternative image&lt;/a&gt;.
 &lt;/p&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
@@ -972,7 +980,7 @@ document.getElementById('event-demo')
 							<p>
 								If the image is unavailable: mountain trail at
 								sunrise.
-								<a href="./sample.svg"
+								<a href="../examples/assets/sample.svg"
 									>Open an alternative image</a
 								>.
 							</p>
@@ -980,7 +988,6 @@ document.getElementById('event-demo')
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="native-fallback-example">
 				<h2>Essential image without JavaScript</h2>
 				<p>
@@ -989,6 +996,7 @@ document.getElementById('event-demo')
 					example loads with or without JavaScript; its description
 					and recovery link remain available if the image fails.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -999,22 +1007,28 @@ document.getElementById('event-demo')
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Essential image without JavaScript code 13"
 								tabindex="0"
+								aria-label="Essential image without JavaScript code 13"
+								data-language="html"
 							><code>&lt;figure&gt;
-  &lt;img src="./sample.svg" width="800" height="400"
-    alt="A mountain trail at sunrise, shown as a simple illustration" /&gt;
+  &lt;img
+    src=&quot;../examples/assets/sample.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A mountain trail at sunrise, shown as a simple illustration&quot;
+  /&gt;
   &lt;figcaption&gt;This essential image works without JavaScript.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;If the image is unavailable: mountain trail at sunrise.
-  &lt;a href="./sample.svg"&gt;Open an alternative image&lt;/a&gt;.
+&lt;p&gt;
+  If the image is unavailable: mountain trail at sunrise.
+  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;Open an alternative image&lt;/a&gt;.
 &lt;/p&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<figure>
 								<img
-									src="./sample.svg"
+									src="../examples/assets/sample.svg"
 									width="800"
 									height="400"
 									alt="A mountain trail at sunrise, shown as a simple illustration"
@@ -1027,7 +1041,7 @@ document.getElementById('event-demo')
 							<p>
 								If the image is unavailable: mountain trail at
 								sunrise.
-								<a href="./sample.svg"
+								<a href="../examples/assets/sample.svg"
 									>Open an alternative image</a
 								>.
 							</p>
@@ -1035,8 +1049,6 @@ document.getElementById('event-demo')
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<!-- API Reference -->
 			<section class="api-reference" id="api-reference">
 				<h2>API Reference</h2>
 				<p>
@@ -1059,185 +1071,8 @@ document.getElementById('event-demo')
 			</p>
 		</footer>
 
-		<script src="../define.js" type="module"></script>
-		<script>
-			// Track image creation times for view mode demos
-			function setupLoadTimeTracking(imgId, statusId) {
-				const img = document.getElementById(imgId);
-				const status = document.getElementById(statusId);
-
-				if (img && status) {
-					const initTime = performance.now();
-
-					img.addEventListener('lazy-img:loaded', (e) => {
-						const loadTime = performance.now();
-						const elapsed = ((loadTime - initTime) / 1000).toFixed(
-							2,
-						);
-						status.querySelector('small').textContent =
-							`Request started after ${elapsed}s — ${e.detail.src}. Download success is not confirmed by this event.`;
-						status.classList.add('loaded');
-						console.log(
-							`${imgId} created after ${elapsed}s:`,
-							e.detail.src,
-						);
-					});
-				}
-			}
-
-			// Set up tracking for view mode demos
-			setupLoadTimeTracking('view-demo-1', 'view-status-1');
-			setupLoadTimeTracking('view-demo-2', 'view-status-2');
-			setupLoadTimeTracking('view-demo-3', 'view-status-3');
-
-			// Update viewport width display
-			function updateViewportWidth() {
-				const el = document.getElementById('viewport-width');
-				if (el) {
-					el.textContent = window.innerWidth;
-				}
-			}
-			updateViewportWidth();
-			window.addEventListener('resize', updateViewportWidth);
-
-			// Update current MQ display
-			function updateCurrentMQ() {
-				const mqEl = document.getElementById('current-mq');
-				if (mqEl) {
-					const currentMQ = getComputedStyle(document.documentElement)
-						.getPropertyValue('--lazy-img-mq')
-						.trim();
-					mqEl.textContent = currentMQ || 'not set';
-				}
-			}
-			updateCurrentMQ();
-			window.addEventListener('resize', updateCurrentMQ);
-
-			document.querySelectorAll('[data-resize]').forEach((slider) => {
-				slider.addEventListener('input', () => {
-					const container = document.getElementById(
-						slider.dataset.resize,
-					);
-					container.style.width = `${slider.value}px`;
-				});
-			});
-
-			// Container width tracking
-			const widthTrackers = document.querySelectorAll('.width-tracker');
-			const resizeObservers = new Map();
-
-			widthTrackers.forEach((tracker) => {
-				const containerId = tracker.getAttribute('data-container');
-				const container = document.getElementById(containerId);
-
-				if (container) {
-					const slider = document.querySelector(
-						`[data-resize="${containerId}"]`,
-					);
-					const observer = new ResizeObserver((entries) => {
-						const entry = entries.find(
-							(entry) => entry.target === container,
-						);
-						const style = getComputedStyle(container);
-						const parent = container.parentElement;
-						const parentStyle = getComputedStyle(parent);
-						const spacing = [
-							'paddingLeft',
-							'paddingRight',
-							'borderLeftWidth',
-							'borderRightWidth',
-						].reduce(
-							(total, property) =>
-								total + parseFloat(style[property]),
-							0,
-						);
-						const width = Math.round(
-							entry?.contentBoxSize?.[0]?.inlineSize ??
-								entry?.contentRect.width ??
-								container.getBoundingClientRect().width -
-									spacing,
-						);
-						// Match the demo's content-box CSS cap, including padding and borders.
-						const available = Math.max(
-							0,
-							Math.floor(
-								parent.clientWidth -
-									parseFloat(parentStyle.paddingLeft) -
-									parseFloat(parentStyle.paddingRight) -
-									spacing,
-							),
-						);
-						tracker.textContent = width;
-						slider.max = Math.max(width, available);
-						slider.value = width;
-					});
-
-					observer.observe(container);
-					observer.observe(container.parentElement);
-					resizeObservers.set(containerId, observer);
-				}
-			});
-
-			// Event demo
-			const eventDemo = document.getElementById('event-demo');
-			if (eventDemo) {
-				eventDemo.addEventListener('lazy-img:loaded', (e) => {
-					const status = document.getElementById('event-status');
-					if (status) {
-						status.querySelector('small').textContent =
-							`Event fired: request started for ${e.detail.src}. Download success is not confirmed by this event.`;
-					}
-					console.log(
-						'Image created; request may begin:',
-						e.detail.src,
-					);
-				});
-			}
-
-			// State attributes demo
-			const stateDemoImg = document.getElementById('state-demo-img');
-			const stateDisplay = document.getElementById('state-display');
-
-			function updateStateDisplay() {
-				if (stateDemoImg && stateDisplay) {
-					const loaded = stateDemoImg.hasAttribute('loaded');
-					const qualifies = stateDemoImg.hasAttribute('qualifies');
-
-					let stateText = '';
-					if (loaded && qualifies) {
-						stateText =
-							'Requested and qualifies (visible). Download success is not confirmed.';
-					} else if (loaded && !qualifies) {
-						stateText =
-							"Requested but doesn't qualify (hidden by CSS).";
-					} else if (!loaded && qualifies) {
-						stateText = 'Not requested yet, but qualifies.';
-					} else {
-						stateText = "Not requested; doesn't qualify.";
-					}
-
-					stateDisplay.textContent = stateText;
-				}
-			}
-
-			// Use MutationObserver to watch for attribute changes
-			const stateObserver = new MutationObserver(updateStateDisplay);
-			if (stateDemoImg) {
-				stateObserver.observe(stateDemoImg, {
-					attributes: true,
-					attributeFilter: ['loaded', 'qualifies'],
-				});
-				updateStateDisplay(); // Initial update
-			}
-
-			window.addEventListener('pagehide', (event) => {
-				if (event.persisted) return;
-				resizeObservers.forEach((observer) => observer.disconnect());
-				stateObserver.disconnect();
-				window.removeEventListener('resize', updateViewportWidth);
-				window.removeEventListener('resize', updateCurrentMQ);
-			});
-		</script>
+		<script type="module" src="../define.js"></script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

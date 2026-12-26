@@ -483,7 +483,10 @@ test('media queries request only after qualifying and retain the same image on r
 	const image = page.locator('#media-query-example lazy-img');
 	await expect(image).not.toHaveAttribute('loaded');
 	await image.evaluate((element) =>
-		element.setAttribute('src', './sample.svg?decode-regression'),
+		element.setAttribute(
+			'src',
+			'../examples/assets/sample.svg?decode-regression',
+		),
 	);
 	await page.route('**/sample.svg?decode-regression', async (route) => {
 		await new Promise((resolve) => setTimeout(resolve, 300));
@@ -773,7 +776,7 @@ test('image failure keeps native alternative text, description, and recovery lin
 	);
 	await expect(page.locator('#failure-example a')).toHaveAttribute(
 		'href',
-		'./sample.svg',
+		'../examples/assets/sample.svg',
 	);
 });
 

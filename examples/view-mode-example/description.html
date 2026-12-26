@@ -1,0 +1,17 @@
+<p>
+	Set <code>query="view"</code> to create the image after an intersecting
+	IntersectionObserver notification. The observer measures the host’s box.
+	View mode ignores size conditions and doesn’t set <code>qualifies</code>.
+</p>
+<p style="padding: 0.75rem; border-radius: 4px">
+	<strong>Try it:</strong> Scroll down to see images load as they enter the
+	viewport. The timing can be controlled with <code>view-range-start</code>.
+</p>
+<p class="note">
+	Each image waits for its own intersection and configured visible fraction.
+	These conditions control creation, not download or decoding success. See the
+	<a
+		href="https://github.com/aarongustafson/lazy-img/blob/main/README.md#view-mode-intersectionobserver"
+		>view-mode reference</a
+	>.
+</p>

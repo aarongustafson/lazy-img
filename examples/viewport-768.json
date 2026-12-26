@@ -1,0 +1,16 @@
+{
+	"id": "viewport-768",
+	"title": "Viewport Width Check (min-inline-size: 768px)",
+	"description": "viewport-768/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Viewport Width Check (min-inline-size: 768px) code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "viewport-768/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [{ "file": "viewport-768/source.html", "language": "html" }]
+}

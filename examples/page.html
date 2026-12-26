@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{title}}</title>
+		<link rel="stylesheet" href="./demo-shell.css" />
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body
+		data-demo-page="full"
+		data-demo-example="index"
+		data-syntax-theme="github"
+	>
+		<a class="skip-link" href="#main">Skip to examples</a>
+		<header>
+			<p class="eyebrow">{{eyebrow}}</p>
+			<h1>&lt;lazy-img&gt;</h1>
+			<p class="lede">{{introduction}}</p>
+			<nav aria-label="Component resources">
+				<a
+					href="https://github.com/aarongustafson/lazy-img/blob/main/README.md"
+					>Read the README</a
+				>
+				<a href="https://github.com/aarongustafson/lazy-img"
+					>View on GitHub</a
+				>
+				<a href="./esm.html">esm.sh example</a>
+				<a href="./unpkg.html">unpkg example</a>
+			</nav>
+			{{tabsControls}}
+		</header>
+
+		<main id="main" tabindex="-1">
+			<p
+				id="microlighter-status"
+				data-loading-message="Loading optional code highlighting and Copy controls."
+				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
+				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
+				class="enhancement-status"
+				role="status"
+				hidden=""
+			></p>
+			<noscript
+				><p class="note">
+					JavaScript is unavailable. Optional images stay unloaded;
+					the code examples and image links remain available. Use a
+					standard image for essential content.
+				</p></noscript
+			>
+			{{content}}
+			<section class="api-reference" id="api-reference">
+				<h2>API Reference</h2>
+				<p>
+					For complete documentation of attributes, events, and
+					browser support, see the
+					<a
+						href="https://github.com/aarongustafson/lazy-img/blob/main/README.md"
+						>README</a
+					>.
+				</p>
+			</section>
+		</main>
+
+		<footer>
+			<p>
+				Made with ❤️ by
+				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
+				View the source on
+				<a href="https://github.com/aarongustafson/lazy-img">GitHub</a>.
+			</p>
+		</footer>
+
+		{{registration}} {{behavior}}
+		<script type="module" src="./code-examples.js"></script>
+	</body>
+</html>

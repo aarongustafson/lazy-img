@@ -5,6 +5,23 @@ export default [
 	...eslintConfig,
 	eslintConfigPrettier,
 	{
-		ignores: ['node_modules/**', 'coverage/**', 'demo/**'],
+		ignores: [
+			'node_modules/**',
+			'coverage/**',
+			'demo/**',
+			'_site/**',
+			'test-results/**',
+			'playwright-report/**',
+			'**/*.ts',
+		],
+	},
+	{
+		files: ['scripts/**/*.js'],
+		rules: {
+			'import-x/no-extraneous-dependencies': [
+				'error',
+				{ devDependencies: true },
+			],
+		},
 	},
 ];

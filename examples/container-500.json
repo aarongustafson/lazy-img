@@ -1,0 +1,16 @@
+{
+	"id": "container-500",
+	"title": "Medium Container (min-inline-size: 500px)",
+	"description": "container-500/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Medium Container (min-inline-size: 500px) code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "container-500/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [{ "file": "container-500/source.html", "language": "html" }]
+}

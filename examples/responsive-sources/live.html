@@ -1,0 +1,34 @@
+<label for="width-3">Width of responsive-image container</label>
+<input
+	id="width-3"
+	type="range"
+	min="0"
+	max="550"
+	step="1"
+	value="300"
+	data-resize="container-3"
+/>
+<div
+	id="container-3"
+	class="demo-container large"
+	style="resize: horizontal; overflow: auto; width: 300px"
+>
+	<div class="container-info">
+		📏 Current width:
+		<strong
+			><span class="width-tracker" data-container="container-3">300</span
+			>px</strong
+		>
+		/ Min: 400px
+	</div>
+	<lazy-img
+		src="../examples/assets/sample.svg"
+		srcset="../examples/assets/sample-small.svg 400w,
+									        ../examples/assets/sample.svg 800w,
+									        ../examples/assets/sample-large.svg 1200w"
+		sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px"
+		alt="Mountain trail at sunrise illustration"
+		min-inline-size="400"
+	>
+	</lazy-img>
+</div>

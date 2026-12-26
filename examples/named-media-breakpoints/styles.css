@@ -1,0 +1,15 @@
+:root:has(body[data-demo-example='index']) {
+	--lazy-img-mq: small;
+}
+
+@media (min-width: 768px) {
+	:root:has(body[data-demo-example='index']) {
+		--lazy-img-mq: medium;
+	}
+}
+
+@media (min-width: 1024px) {
+	:root:has(body[data-demo-example='index']) {
+		--lazy-img-mq: large;
+	}
+}

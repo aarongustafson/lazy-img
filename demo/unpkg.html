@@ -38,7 +38,7 @@
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -50,7 +50,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -61,12 +61,12 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
-		<main id="main" tabindex="-1">
+		<main id="main" tabindex="-1" class="cdn-example">
 			<p
 				id="microlighter-status"
 				data-loading-message="Loading optional code highlighting and Copy controls."
@@ -74,7 +74,7 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
 			<section class="demo-section" id="unpkg-guarded-registration">
@@ -98,30 +98,34 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Guarded registration helper code 1"
 								tabindex="0"
-							><code>&lt;script type="module"&gt;
-<mark>import { defineLazyImg } from
-  'https://unpkg.com/@aarongustafson/lazy-img@latest/define.js?module';</mark>
-<mark>defineLazyImg();</mark>
-&lt;/script&gt;
+								aria-label="Guarded registration helper code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { defineLazyImg } from 'https://unpkg.com/@aarongustafson/lazy-img@latest/define.js?module';
 
-<mark>&lt;lazy-img src="./sample.svg"
-  alt="Mountain trail at sunrise illustration"&gt;</mark>
+  defineLazyImg();
+&lt;/script&gt;</mark>
+
+<mark>&lt;lazy-img
+  src=&quot;../examples/assets/sample.svg&quot;
+  alt=&quot;Mountain trail at sunrise illustration&quot;
+&gt;</mark>
 <mark>&lt;/lazy-img&gt;</mark>
-&lt;p&gt;If the optional image is unavailable,
-  &lt;a href="./sample.svg"&gt;open an alternative image&lt;/a&gt;.
+&lt;p&gt;
+  If the optional image is unavailable,
+  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;open an alternative image&lt;/a&gt;.
 &lt;/p&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<lazy-img
-								src="./sample.svg"
+								src="../examples/assets/sample.svg"
 								alt="Mountain trail at sunrise illustration"
 							></lazy-img>
 							<p>
 								If the optional image is unavailable,
-								<a href="./sample.svg"
+								<a href="../examples/assets/sample.svg"
 									>open an alternative image</a
 								>.
 							</p>
@@ -150,6 +154,7 @@
 
 			defineLazyImg();
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>
