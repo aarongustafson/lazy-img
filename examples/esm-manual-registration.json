@@ -1,0 +1,17 @@
+{
+	"id": "esm-manual-registration",
+	"title": "Class-only import with manual registration",
+	"description": "esm-manual-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Class-only import with manual registration code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "esm-manual-registration/live.html" },
+	"sources": [
+		{ "file": "esm/registration.html", "language": "html" },
+		{ "file": "esm-manual-registration/source.html", "language": "html" }
+	],
+	"storybook": false
+}

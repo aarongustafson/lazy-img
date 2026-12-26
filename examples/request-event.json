@@ -1,0 +1,16 @@
+{
+	"id": "request-event",
+	"title": "Event Example",
+	"description": "request-event/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Event Example code 10", "live": "Live example" },
+	"live": {
+		"html": "request-event/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "request-event/source.html", "language": "html" },
+		{ "file": "request-event/source.js", "language": "javascript" }
+	]
+}

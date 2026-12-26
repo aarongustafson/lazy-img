@@ -1,0 +1,17 @@
+{
+	"id": "unpkg-guarded-registration",
+	"title": "Guarded registration helper",
+	"description": "unpkg-guarded-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Guarded registration helper code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "unpkg-guarded-registration/live.html" },
+	"sources": [
+		{ "file": "unpkg/registration.html", "language": "html" },
+		{ "file": "unpkg-guarded-registration/source.html", "language": "html" }
+	],
+	"storybook": false
+}

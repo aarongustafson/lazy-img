@@ -1,0 +1,22 @@
+<div
+	style="
+		height: 400px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 1rem;
+	"
+>
+	<p>👇 The observer includes 200px below the viewport</p>
+</div>
+<lazy-img
+	id="view-demo-3"
+	src="../examples/assets/sample.svg"
+	alt="Mountain trail at sunrise illustration"
+	query="view"
+	view-range-start="entry -200px"
+>
+</lazy-img>
+<p id="view-status-3" class="load-time-display">
+	<small>Image not requested yet (requires JavaScript).</small>
+</p>

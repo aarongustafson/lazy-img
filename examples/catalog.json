@@ -1,0 +1,452 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/lazy-img",
+	"component": {
+		"package": "@aarongustafson/lazy-img",
+		"tagName": "lazy-img",
+		"registrationExport": "./define.js",
+		"version": "2.2.0"
+	},
+	"styles": "lazy-img,\n:is(.demo, .component-story) img,\ninput[type='range'] {\n\tmax-inline-size: 100%;\n}\n\n:is(.demo, .component-story) img {\n\theight: auto;\n}\n\n.demo-container {\n\tmax-inline-size: 100%;\n}\n\n.demo-container {\n\tbox-sizing: content-box;\n\tcontainer-type: inline-size;\n\tborder: 2px dashed CanvasText;\n\tpadding: 1rem;\n\tmargin: 1rem 0;\n\tmax-inline-size: calc(100% - 2rem - 4px);\n}\n\n.container-info {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tpadding: 0.5rem;\n\tmargin-bottom: 1rem;\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.9em;\n}\n\n.load-time-display {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tmargin-top: 0.5rem;\n\tborder-left: 3px dashed CanvasText;\n\tpadding-inline-start: 0.5rem;\n\tfont-family: system-monospace, monospace;\n}\n\n.load-time-display.loaded {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-left-style: solid;\n}\n\n.cdn-example lazy-img {\n\tdisplay: block;\n\tmax-width: 600px;\n}\n\n#state-demo-container lazy-img[loaded]:not([qualifies]) {\n\tdisplay: none;\n}\n\n#state-demo-container .state-indicator {\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.85em;\n\tpadding: 0.5rem;\n\tmargin-top: 0.5rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-left: 3px solid CanvasText;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"lazy-img.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "basic-usage",
+			"title": "Basic Usage",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Basic Usage code 1", "live": "Live example" },
+			"live": { "html": "basic-usage/live.html" },
+			"sources": [
+				{
+					"file": "basic-usage/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<lazy-img\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n>\n</lazy-img>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "container-300",
+			"title": "Small Container (min-inline-size: 300px)",
+			"description": "<p>\n\t<strong>Widen this container to 300px</strong> to create the image. It\n\tstarts at 200px. Once created, the image remains if you shrink the container\n\tagain.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Small Container (min-inline-size: 300px) code 2",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "container-300/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "container-300/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  min-inline-size=\"300\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  min-inline-size=&quot;300&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<label for=\"width-1\">Width of container 1</label>\n<input\n\tid=\"width-1\"\n\ttype=\"range\"\n\tmin=\"0\"\n\tmax=\"550\"\n\tstep=\"1\"\n\tvalue=\"200\"\n\tdata-resize=\"container-1\"\n/>\n<div\n\tid=\"container-1\"\n\tclass=\"demo-container small\"\n\tstyle=\"resize: horizontal; overflow: auto; width: 200px\"\n>\n\t<div class=\"container-info\">\n\t\t📏 Current width:\n\t\t<strong\n\t\t\t><span class=\"width-tracker\" data-container=\"container-1\">200</span\n\t\t\t>px</strong\n\t\t>\n\t\t/ Min: 300px\n\t</div>\n\t<lazy-img\n\t\tsrc=\"../examples/assets/sample.svg\"\n\t\talt=\"Mountain trail at sunrise illustration\"\n\t\tmin-inline-size=\"300\"\n\t>\n\t</lazy-img>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "container-500",
+			"title": "Medium Container (min-inline-size: 500px)",
+			"description": "<p>\n\t👉 <strong>Widen this container to 500px</strong> to trigger the image load.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Medium Container (min-inline-size: 500px) code 3",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "container-500/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "container-500/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  min-inline-size=\"500\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  min-inline-size=&quot;500&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<label for=\"width-2\">Width of container 2</label>\n<input\n\tid=\"width-2\"\n\ttype=\"range\"\n\tmin=\"0\"\n\tmax=\"550\"\n\tstep=\"1\"\n\tvalue=\"350\"\n\tdata-resize=\"container-2\"\n/>\n<div\n\tid=\"container-2\"\n\tclass=\"demo-container medium\"\n\tstyle=\"resize: horizontal; overflow: auto; width: 350px\"\n>\n\t<div class=\"container-info\">\n\t\t📏 Current width:\n\t\t<strong\n\t\t\t><span class=\"width-tracker\" data-container=\"container-2\">350</span\n\t\t\t>px</strong\n\t\t>\n\t\t/ Min: 500px\n\t</div>\n\t<lazy-img\n\t\tsrc=\"../examples/assets/sample.svg\"\n\t\talt=\"Mountain trail at sunrise illustration\"\n\t\tmin-inline-size=\"500\"\n\t>\n\t</lazy-img>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "viewport-768",
+			"title": "Viewport Width Check (min-inline-size: 768px)",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Viewport Width Check (min-inline-size: 768px) code 4",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "viewport-768/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "viewport-768/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  min-inline-size=\"768\"\n  query=\"media\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  min-inline-size=&quot;768&quot;\n  query=&quot;media&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<lazy-img\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n\tmin-inline-size=\"768\"\n\tquery=\"media\"\n>\n</lazy-img>\n<p>\n\t<small>Current viewport width: <span id=\"viewport-width\"></span>px</small>\n</p>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "view-entry",
+			"title": "Basic View Mode (default: entry 0%)",
+			"description": "<p>\n\tThe default setting uses a zero intersection threshold. After creation, the\n\timage remains when it leaves the viewport.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Basic View Mode (default: entry 0%) code 5",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "view-entry/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "view-entry/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  query=\"view\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  query=&quot;view&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<div\n\tstyle=\"\n\t\theight: 400px;\n\t\tdisplay: flex;\n\t\talign-items: center;\n\t\tjustify-content: center;\n\t\tmargin-bottom: 1rem;\n\t\"\n>\n\t<p>👇 Scroll down to see the image below load</p>\n</div>\n<lazy-img\n\tid=\"view-demo-1\"\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n\tquery=\"view\"\n>\n</lazy-img>\n<p id=\"view-status-1\" class=\"load-time-display\">\n\t<small>Image not requested yet (requires JavaScript).</small>\n</p>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "view-half",
+			"title": "Threshold-Based (entry 50%)",
+			"description": "<p>\n\tSet <code>view-range-start=\"entry 50%\"</code> to wait until at least half\n\tthe host’s box is visible. The minimum height below gives the observer a box\n\tto measure before the image exists.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Threshold-Based (entry 50%) code 6",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "view-half/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "view-half/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  query=\"view\"\n  view-range-start=\"entry 50%\"\n  style=\"min-block-size: 200px\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  query=&quot;view&quot;\n  view-range-start=&quot;entry 50%&quot;\n  style=&quot;min-block-size: 200px&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<div\n\tstyle=\"\n\t\theight: 300px;\n\t\tdisplay: flex;\n\t\talign-items: center;\n\t\tjustify-content: center;\n\t\tmargin-bottom: 1rem;\n\t\"\n>\n\t<p>👇 Scroll toward the image to observe creation</p>\n</div>\n<lazy-img\n\tid=\"view-demo-2\"\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n\tquery=\"view\"\n\tview-range-start=\"entry 50%\"\n\tstyle=\"min-block-size: 200px\"\n>\n</lazy-img>\n<p id=\"view-status-2\" class=\"load-time-display\">\n\t<small>Image not requested yet (requires JavaScript).</small>\n</p>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "view-preload",
+			"title": "Preload Before Visible (entry -200px)",
+			"description": "<p>\n\tSet <code>view-range-start=\"entry -200px\"</code> to expand the observer’s\n\tbottom margin by 200px.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Preload Before Visible (entry -200px) code 7",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "view-preload/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "view-preload/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  query=\"view\"\n  view-range-start=\"entry -200px\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  query=&quot;view&quot;\n  view-range-start=&quot;entry -200px&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<div\n\tstyle=\"\n\t\theight: 400px;\n\t\tdisplay: flex;\n\t\talign-items: center;\n\t\tjustify-content: center;\n\t\tmargin-bottom: 1rem;\n\t\"\n>\n\t<p>👇 The observer includes 200px below the viewport</p>\n</div>\n<lazy-img\n\tid=\"view-demo-3\"\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n\tquery=\"view\"\n\tview-range-start=\"entry -200px\"\n>\n</lazy-img>\n<p id=\"view-status-3\" class=\"load-time-display\">\n\t<small>Image not requested yet (requires JavaScript).</small>\n</p>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "responsive-sources",
+			"title": "srcset with sizes",
+			"description": "<p>\n\t👉 <strong>Widen this container to 400px</strong> to load the responsive\n\timage. Once loaded, the browser chooses the appropriate size from srcset.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "srcset with sizes code 8",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "responsive-sources/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "responsive-sources/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  srcset=\"../examples/assets/sample-small.svg 400w,\n          ../examples/assets/sample.svg 800w,\n          ../examples/assets/sample-large.svg 1200w\"\n  sizes=\"(max-width: 600px) 400px,\n         (max-width: 1000px) 800px,\n         1200px\"\n  alt=\"Mountain trail at sunrise illustration\"\n  min-inline-size=\"400\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  srcset=&quot;../examples/assets/sample-small.svg 400w,\n          ../examples/assets/sample.svg 800w,\n          ../examples/assets/sample-large.svg 1200w&quot;\n  sizes=&quot;(max-width: 600px) 400px,\n         (max-width: 1000px) 800px,\n         1200px&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  min-inline-size=&quot;400&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"html": "<label for=\"width-3\">Width of responsive-image container</label>\n<input\n\tid=\"width-3\"\n\ttype=\"range\"\n\tmin=\"0\"\n\tmax=\"550\"\n\tstep=\"1\"\n\tvalue=\"300\"\n\tdata-resize=\"container-3\"\n/>\n<div\n\tid=\"container-3\"\n\tclass=\"demo-container large\"\n\tstyle=\"resize: horizontal; overflow: auto; width: 300px\"\n>\n\t<div class=\"container-info\">\n\t\t📏 Current width:\n\t\t<strong\n\t\t\t><span class=\"width-tracker\" data-container=\"container-3\">300</span\n\t\t\t>px</strong\n\t\t>\n\t\t/ Min: 400px\n\t</div>\n\t<lazy-img\n\t\tsrc=\"../examples/assets/sample.svg\"\n\t\tsrcset=\"../examples/assets/sample-small.svg 400w,\n\t\t\t\t\t\t\t\t\t        ../examples/assets/sample.svg 800w,\n\t\t\t\t\t\t\t\t\t        ../examples/assets/sample-large.svg 1200w\"\n\t\tsizes=\"(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px\"\n\t\talt=\"Mountain trail at sunrise illustration\"\n\t\tmin-inline-size=\"400\"\n\t>\n\t</lazy-img>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "named-media-breakpoints",
+			"title": "Example with Named Breakpoints",
+			"description": "<p>\n\tThis demo sets <code>--lazy-img-mq</code> via CSS media queries. Try\n\tresizing your browser window to see different breakpoint values.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example with Named Breakpoints code 9",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "named-media-breakpoints/live.html",
+				"styles": ["named-media-breakpoints/styles.css"],
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "named-media-breakpoints/styles.css",
+					"language": "css",
+					"code": ":root:has(body[data-demo-example='index']) {\n  --lazy-img-mq: small;\n}\n\n@media (min-width: 768px) {\n  :root:has(body[data-demo-example='index']) {\n    --lazy-img-mq: medium;\n  }\n}\n\n@media (min-width: 1024px) {\n  :root:has(body[data-demo-example='index']) {\n    --lazy-img-mq: large;\n  }\n}",
+					"marked": "<mark>:root:has(body[data-demo-example='index']) {\n  --lazy-img-mq: small;\n}\n\n@media (min-width: 768px) {\n  :root:has(body[data-demo-example='index']) {\n    --lazy-img-mq: medium;\n  }\n}\n\n@media (min-width: 1024px) {\n  :root:has(body[data-demo-example='index']) {\n    --lazy-img-mq: large;\n  }\n}</mark>"
+				},
+				{
+					"file": "named-media-breakpoints/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  named-breakpoints=\"medium, large\"\n  query=\"media\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  named-breakpoints=&quot;medium, large&quot;\n  query=&quot;media&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<p>\n\t<small\n\t\t>Current breakpoint:\n\t\t<strong><span id=\"current-mq\">small</span></strong></small\n\t>\n</p>\n<p>\n\t<em\n\t\t>Image loads when breakpoint is \"medium\" or \"large\" (viewport ≥\n\t\t768px)</em\n\t>\n</p>\n<lazy-img\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n\tnamed-breakpoints=\"medium, large\"\n\tquery=\"media\"\n>\n</lazy-img>\n",
+			"styles": ":root:has(body[data-demo-example='index']) {\n\t--lazy-img-mq: small;\n}\n\n@media (min-width: 768px) {\n\t:root:has(body[data-demo-example='index']) {\n\t\t--lazy-img-mq: medium;\n\t}\n}\n\n@media (min-width: 1024px) {\n\t:root:has(body[data-demo-example='index']) {\n\t\t--lazy-img-mq: large;\n\t}\n}\n",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "request-event",
+			"title": "Event Example",
+			"description": "<p>\n\t👉 <strong>Widen this container to 350px</strong> to trigger the load event.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Event Example code 10",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "request-event/live.html",
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "request-event/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  id=\"event-demo\"\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n  min-inline-size=\"350\"\n>\n</lazy-img>",
+					"marked": "<mark>&lt;lazy-img\n  id=&quot;event-demo&quot;\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n  min-inline-size=&quot;350&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>"
+				},
+				{
+					"file": "request-event/source.js",
+					"language": "javascript",
+					"code": "document\n  .getElementById('event-demo')\n  .addEventListener('lazy-img:loaded', (e) => {\n    console.log('Image created; request may begin:', e.detail.src);\n  });",
+					"marked": "<mark>document\n  .getElementById('event-demo')\n  .addEventListener('lazy-img:loaded', (e) =&gt; {\n    console.log('Image created; request may begin:', e.detail.src);\n  });</mark>"
+				}
+			],
+			"html": "<label for=\"width-4\">Width of event container</label>\n<input\n\tid=\"width-4\"\n\ttype=\"range\"\n\tmin=\"0\"\n\tmax=\"550\"\n\tstep=\"1\"\n\tvalue=\"250\"\n\tdata-resize=\"container-4\"\n/>\n<div\n\tid=\"container-4\"\n\tclass=\"demo-container small\"\n\tstyle=\"resize: horizontal; overflow: auto; width: 250px\"\n>\n\t<div class=\"container-info\">\n\t\t📏 Current width:\n\t\t<strong\n\t\t\t><span class=\"width-tracker\" data-container=\"container-4\">250</span\n\t\t\t>px</strong\n\t\t>\n\t\t/ Min: 350px\n\t</div>\n\t<lazy-img\n\t\tid=\"event-demo\"\n\t\tsrc=\"../examples/assets/sample.svg\"\n\t\talt=\"Mountain trail at sunrise illustration\"\n\t\tmin-inline-size=\"350\"\n\t>\n\t</lazy-img>\n\t<p id=\"event-status\">\n\t\t<small\n\t\t\t>Event status: waiting for a request (requires JavaScript).</small\n\t\t>\n\t</p>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "state-visibility",
+			"title": "Controlling Visibility",
+			"description": "<p>\n\tWiden this container to 400px, then shrink it. This example’s CSS hides the\n\tcreated image when it no longer qualifies; it doesn’t unload it. Don’t apply\n\tthis rule to view-mode images, which don’t receive\n\t<code>qualifies</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Controlling Visibility code 11",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "state-visibility/live.html",
+				"styles": ["state-visibility/styles.css"],
+				"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "state-visibility/styles.css",
+					"language": "css",
+					"code": "/* Hide created images that don't qualify in this example */\n#state-demo-container lazy-img[loaded]:not([qualifies]) {\n  display: none;\n}",
+					"marked": "<mark>/* Hide created images that don't qualify in this example */\n#state-demo-container lazy-img[loaded]:not([qualifies]) {\n  display: none;\n}</mark>"
+				},
+				{
+					"file": "state-visibility/source.html",
+					"language": "html",
+					"code": "<div id=\"state-demo-container\">\n  <lazy-img\n    src=\"../examples/assets/sample.svg\"\n    alt=\"Mountain trail at sunrise illustration\"\n    min-inline-size=\"400\"\n  >\n  </lazy-img>\n</div>",
+					"marked": "&lt;div id=&quot;state-demo-container&quot;&gt;\n  <mark>&lt;lazy-img\n    src=&quot;../examples/assets/sample.svg&quot;\n    alt=&quot;Mountain trail at sunrise illustration&quot;\n    min-inline-size=&quot;400&quot;\n  &gt;</mark>\n  <mark>&lt;/lazy-img&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"html": "<label for=\"width-state\">Width of state container</label>\n<input\n\tid=\"width-state\"\n\ttype=\"range\"\n\tmin=\"0\"\n\tmax=\"550\"\n\tstep=\"1\"\n\tvalue=\"300\"\n\tdata-resize=\"state-demo-container\"\n/>\n<div\n\tid=\"state-demo-container\"\n\tclass=\"demo-container small\"\n\tstyle=\"resize: horizontal; overflow: auto; width: 300px\"\n>\n\t<div class=\"container-info\">\n\t\t📏 Current width:\n\t\t<strong\n\t\t\t><span class=\"width-tracker\" data-container=\"state-demo-container\"\n\t\t\t\t>300</span\n\t\t\t>px</strong\n\t\t>\n\t\t/ Min: 400px\n\t</div>\n\t<lazy-img\n\t\tid=\"state-demo-img\"\n\t\tsrc=\"../examples/assets/sample.svg\"\n\t\talt=\"Mountain trail at sunrise illustration\"\n\t\tmin-inline-size=\"400\"\n\t>\n\t</lazy-img>\n\t<div class=\"state-indicator\">\n\t\tState:\n\t\t<strong id=\"state-display\"\n\t\t\t>Not requested; requires JavaScript to check conditions.</strong\n\t\t>\n\t</div>\n</div>\n",
+			"styles": "/* Hide created images that don't qualify in this example */\n#state-demo-container lazy-img[loaded]:not([qualifies]) {\n\tdisplay: none;\n}\n",
+			"behavior": "export function mount(root) {\n\tconst document = root.ownerDocument;\n\tconst window = document.defaultView;\n\tconst cleanups = [];\n\tconst listen = (target, type, callback) => {\n\t\ttarget.addEventListener(type, callback);\n\t\tcleanups.push(() => target.removeEventListener(type, callback));\n\t};\n\tconst findId = (id) =>\n\t\t[...root.querySelectorAll('[id]')].find((element) => element.id === id);\n\tconst viewport = findId('viewport-width');\n\tif (viewport) {\n\t\tconst update = () => {\n\t\t\tviewport.textContent = window.innerWidth;\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tconst mq = findId('current-mq');\n\tif (mq) {\n\t\tconst update = () => {\n\t\t\tmq.textContent =\n\t\t\t\twindow\n\t\t\t\t\t.getComputedStyle(document.documentElement)\n\t\t\t\t\t.getPropertyValue('--lazy-img-mq')\n\t\t\t\t\t.trim() || 'not set';\n\t\t};\n\t\tupdate();\n\t\tlisten(window, 'resize', update);\n\t}\n\tfor (const slider of root.querySelectorAll('[data-resize]')) {\n\t\tconst container = findId(slider.dataset.resize);\n\t\tconst tracker = [...root.querySelectorAll('.width-tracker')].find(\n\t\t\t(element) => element.dataset.container === slider.dataset.resize,\n\t\t);\n\t\tif (!container || !tracker)\n\t\t\tthrow new Error(\n\t\t\t\t`Missing resize target for ${slider.dataset.resize}.`,\n\t\t\t);\n\t\tlisten(slider, 'input', () => {\n\t\t\tcontainer.style.width = `${slider.value}px`;\n\t\t});\n\t\tconst observer = new window.ResizeObserver((entries) => {\n\t\t\tconst entry = entries.find((item) => item.target === container);\n\t\t\tconst style = window.getComputedStyle(container);\n\t\t\tconst parent = container.parentElement;\n\t\t\tconst parentStyle = window.getComputedStyle(parent);\n\t\t\tconst spacing = [\n\t\t\t\t'paddingLeft',\n\t\t\t\t'paddingRight',\n\t\t\t\t'borderLeftWidth',\n\t\t\t\t'borderRightWidth',\n\t\t\t].reduce(\n\t\t\t\t(total, property) => total + parseFloat(style[property]),\n\t\t\t\t0,\n\t\t\t);\n\t\t\tconst width = Math.round(\n\t\t\t\tentry?.contentBoxSize?.[0]?.inlineSize ??\n\t\t\t\t\tentry?.contentRect.width ??\n\t\t\t\t\tcontainer.getBoundingClientRect().width - spacing,\n\t\t\t);\n\t\t\tconst available = Math.max(\n\t\t\t\t0,\n\t\t\t\tMath.floor(\n\t\t\t\t\tparent.clientWidth -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingLeft) -\n\t\t\t\t\t\tparseFloat(parentStyle.paddingRight) -\n\t\t\t\t\t\tspacing,\n\t\t\t\t),\n\t\t\t);\n\t\t\ttracker.textContent = width;\n\t\t\tslider.max = Math.max(width, available);\n\t\t\tslider.value = width;\n\t\t});\n\t\tobserver.observe(container);\n\t\tobserver.observe(container.parentElement);\n\t\tcleanups.push(() => observer.disconnect());\n\t}\n\tfor (const host of root.querySelectorAll('lazy-img[id]')) {\n\t\tconst viewStatus = findId(\n\t\t\thost.id.replace('view-demo-', 'view-status-'),\n\t\t);\n\t\tconst status =\n\t\t\thost.id === 'event-demo' ? findId('event-status') : viewStatus;\n\t\tif (!status || status === host) continue;\n\t\tconst start = window.performance.now();\n\t\tconst report = (event) => {\n\t\t\tconst message = event\n\t\t\t\t? host.id === 'event-demo'\n\t\t\t\t\t? `Event fired: request started for ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t\t: `Request started after ${((window.performance.now() - start) / 1000).toFixed(2)}s — ${event.detail.src}. Download success is not confirmed by this event.`\n\t\t\t\t: `Request started before tracking — ${host.getAttribute('src')}. Download success is not confirmed.`;\n\t\t\tstatus.querySelector('small').textContent = message;\n\t\t\tif (viewStatus && viewStatus !== host)\n\t\t\t\tstatus.classList.add('loaded');\n\t\t};\n\t\tlisten(host, 'lazy-img:loaded', report);\n\t\tif (host.hasAttribute('loaded')) report();\n\t}\n\tconst state = findId('state-demo-img');\n\tconst display = findId('state-display');\n\tif (state && display) {\n\t\tconst update = () => {\n\t\t\tconst loaded = state.hasAttribute('loaded');\n\t\t\tconst qualifies = state.hasAttribute('qualifies');\n\t\t\tdisplay.textContent = loaded\n\t\t\t\t? qualifies\n\t\t\t\t\t? 'Requested and qualifies (visible). Download success is not confirmed.'\n\t\t\t\t\t: \"Requested but doesn't qualify (hidden by CSS).\"\n\t\t\t\t: qualifies\n\t\t\t\t\t? 'Not requested yet, but qualifies.'\n\t\t\t\t\t: \"Not requested; doesn't qualify.\";\n\t\t};\n\t\tconst observer = new window.MutationObserver(update);\n\t\tobserver.observe(state, {\n\t\t\tattributes: true,\n\t\t\tattributeFilter: ['loaded', 'qualifies'],\n\t\t});\n\t\tcleanups.push(() => observer.disconnect());\n\t\tupdate();\n\t}\n\tconst dispose = () => {\n\t\tfor (const cleanup of cleanups.splice(0)) cleanup();\n\t};\n\tlisten(window, 'pagehide', (event) => {\n\t\tif (!event.persisted) dispose();\n\t});\n\treturn dispose;\n}\n",
+			"behaviorPath": "../examples/./behaviors/demo.js"
+		},
+		{
+			"id": "failure-example",
+			"title": "Optional image download failure",
+			"description": "<p>\n\tOptional images can fail to download even after\n\t<code>loaded</code> is set. This intentionally missing image keeps an\n\tauthored description and recovery link available.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Optional image download failure code 12",
+				"live": "Live example"
+			},
+			"live": { "html": "failure-example/live.html" },
+			"sources": [
+				{
+					"file": "failure-example/source.html",
+					"language": "html",
+					"code": "<lazy-img src=\"./missing-image.jpg\" alt=\"Mountain trail at sunrise\"></lazy-img>\n<p>\n  If the image is unavailable: mountain trail at sunrise.\n  <a href=\"../examples/assets/sample.svg\">Open an alternative image</a>.\n</p>",
+					"marked": "<mark>&lt;lazy-img src=&quot;./missing-image.jpg&quot; alt=&quot;Mountain trail at sunrise&quot;&gt;&lt;/lazy-img&gt;</mark>\n&lt;p&gt;\n  If the image is unavailable: mountain trail at sunrise.\n  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;Open an alternative image&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"html": "<lazy-img src=\"./missing-image.jpg\" alt=\"Mountain trail at sunrise\"></lazy-img>\n<p>\n\tIf the image is unavailable: mountain trail at sunrise.\n\t<a href=\"../examples/assets/sample.svg\">Open an alternative image</a>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "native-fallback-example",
+			"title": "Essential image without JavaScript",
+			"description": "<p>\n\tUse a native <code>img</code> for essential content rather than relying on\n\tcustom-element enhancement. This separate example loads with or without\n\tJavaScript; its description and recovery link remain available if the image\n\tfails.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Essential image without JavaScript code 13",
+				"live": "Live example"
+			},
+			"live": { "html": "native-fallback-example/live.html" },
+			"sources": [
+				{
+					"file": "native-fallback-example/source.html",
+					"language": "html",
+					"code": "<figure>\n  <img\n    src=\"../examples/assets/sample.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A mountain trail at sunrise, shown as a simple illustration\"\n  />\n  <figcaption>This essential image works without JavaScript.</figcaption>\n</figure>\n<p>\n  If the image is unavailable: mountain trail at sunrise.\n  <a href=\"../examples/assets/sample.svg\">Open an alternative image</a>.\n</p>",
+					"marked": "&lt;figure&gt;\n  &lt;img\n    src=&quot;../examples/assets/sample.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A mountain trail at sunrise, shown as a simple illustration&quot;\n  /&gt;\n  &lt;figcaption&gt;This essential image works without JavaScript.&lt;/figcaption&gt;\n&lt;/figure&gt;\n&lt;p&gt;\n  If the image is unavailable: mountain trail at sunrise.\n  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;Open an alternative image&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"html": "<figure>\n\t<img\n\t\tsrc=\"../examples/assets/sample.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A mountain trail at sunrise, shown as a simple illustration\"\n\t/>\n\t<figcaption>This essential image works without JavaScript.</figcaption>\n</figure>\n<p>\n\tIf the image is unavailable: mountain trail at sunrise.\n\t<a href=\"../examples/assets/sample.svg\">Open an alternative image</a>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-manual-registration",
+			"title": "Class-only import with manual registration",
+			"description": "<p>\n\tThis page loads the component class from\n\t<code>esm.sh</code> and registers it if the tag isn’t already defined.\n\tWithout JavaScript, or if the module can’t load, the optional image isn’t\n\tcreated; its recovery link remains available. Keep essential images native.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Class-only import with manual registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "esm-manual-registration/live.html" },
+			"sources": [
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { LazyImgElement } from 'https://esm.sh/@aarongustafson/lazy-img@2.2.0/lazy-img.js?bundle&target=es2022';\n\n  if (!customElements.get('lazy-img')) {\n    customElements.define('lazy-img', LazyImgElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { LazyImgElement } from 'https://esm.sh/@aarongustafson/lazy-img@2.2.0/lazy-img.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('lazy-img')) {\n    customElements.define('lazy-img', LazyImgElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "esm-manual-registration/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n>\n</lazy-img>\n<p>\n  If the optional image is unavailable,\n  <a href=\"../examples/assets/sample.svg\">open an alternative image</a>.\n</p>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>\n&lt;p&gt;\n  If the optional image is unavailable,\n  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;open an alternative image&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<lazy-img\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n></lazy-img>\n<p>\n\tIf the optional image is unavailable,\n\t<a href=\"../examples/assets/sample.svg\">open an alternative image</a>.\n</p>\n<noscript><p>JavaScript is unavailable. Use the image link above.</p></noscript>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-guarded-registration",
+			"title": "Guarded registration helper",
+			"description": "<p>\n\tThis page loads the guarded definition helper from\n\t<code>unpkg</code> and registers the element when supported. Importing the\n\thelper also calls it; the explicit call is safe to repeat. Without\n\tJavaScript, or if the module can’t load, the optional image isn’t created;\n\tits recovery link remains available. Keep essential images native.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Guarded registration helper code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "unpkg-guarded-registration/live.html" },
+			"sources": [
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineLazyImg } from 'https://unpkg.com/@aarongustafson/lazy-img@latest/define.js?module';\n\n  defineLazyImg();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineLazyImg } from 'https://unpkg.com/@aarongustafson/lazy-img@latest/define.js?module';\n\n  defineLazyImg();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "unpkg-guarded-registration/source.html",
+					"language": "html",
+					"code": "<lazy-img\n  src=\"../examples/assets/sample.svg\"\n  alt=\"Mountain trail at sunrise illustration\"\n>\n</lazy-img>\n<p>\n  If the optional image is unavailable,\n  <a href=\"../examples/assets/sample.svg\">open an alternative image</a>.\n</p>",
+					"marked": "<mark>&lt;lazy-img\n  src=&quot;../examples/assets/sample.svg&quot;\n  alt=&quot;Mountain trail at sunrise illustration&quot;\n&gt;</mark>\n<mark>&lt;/lazy-img&gt;</mark>\n&lt;p&gt;\n  If the optional image is unavailable,\n  &lt;a href=&quot;../examples/assets/sample.svg&quot;&gt;open an alternative image&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<lazy-img\n\tsrc=\"../examples/assets/sample.svg\"\n\talt=\"Mountain trail at sunrise illustration\"\n></lazy-img>\n<p>\n\tIf the optional image is unavailable,\n\t<a href=\"../examples/assets/sample.svg\">open an alternative image</a>.\n</p>\n<noscript><p>JavaScript is unavailable. Use the image link above.</p></noscript>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	],
+	"assets": [
+		{ "file": "media/sample.svg", "output": "examples/assets/sample.svg" },
+		{
+			"file": "media/sample-small.svg",
+			"output": "examples/assets/sample-small.svg"
+		},
+		{
+			"file": "media/sample-large.svg",
+			"output": "examples/assets/sample-large.svg"
+		}
+	]
+}

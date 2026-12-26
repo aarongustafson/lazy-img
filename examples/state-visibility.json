@@ -1,0 +1,20 @@
+{
+	"id": "state-visibility",
+	"title": "Controlling Visibility",
+	"description": "state-visibility/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Controlling Visibility code 11",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "state-visibility/live.html",
+		"styles": ["state-visibility/styles.css"],
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "state-visibility/styles.css", "language": "css" },
+		{ "file": "state-visibility/source.html", "language": "html" }
+	]
+}

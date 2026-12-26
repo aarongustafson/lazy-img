@@ -1,0 +1,36 @@
+<label for="width-4">Width of event container</label>
+<input
+	id="width-4"
+	type="range"
+	min="0"
+	max="550"
+	step="1"
+	value="250"
+	data-resize="container-4"
+/>
+<div
+	id="container-4"
+	class="demo-container small"
+	style="resize: horizontal; overflow: auto; width: 250px"
+>
+	<div class="container-info">
+		📏 Current width:
+		<strong
+			><span class="width-tracker" data-container="container-4">250</span
+			>px</strong
+		>
+		/ Min: 350px
+	</div>
+	<lazy-img
+		id="event-demo"
+		src="../examples/assets/sample.svg"
+		alt="Mountain trail at sunrise illustration"
+		min-inline-size="350"
+	>
+	</lazy-img>
+	<p id="event-status">
+		<small
+			>Event status: waiting for a request (requires JavaScript).</small
+		>
+	</p>
+</div>

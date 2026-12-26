@@ -1,0 +1,4 @@
+/* Hide created images that don't qualify in this example */
+#state-demo-container lazy-img[loaded]:not([qualifies]) {
+	display: none;
+}

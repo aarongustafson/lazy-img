@@ -607,6 +607,13 @@ code/live pairs, each showing all of its authored markup. The native image
 preserves its aspect ratio when constrained and works without JavaScript.
 
 Run `npm run test:run`, `npm run lint`, and `npm run test:browser`.
+Author examples in [`examples/`](examples/README.md), then run
+`npm run examples:build` to regenerate the demo pages and shared catalog.
+`npm run examples:check` detects generated-file drift. `npm run pages:build`
+creates a confined `_site/` directory for GitHub Pages.
+The named-breakpoint example stays native-only because its configuration applies
+to the document root; the two CDN examples also stay out of inline Storybook stories.
+
 Browser tests use one worker on port 4184 and cover Chromium, Firefox, and
 WebKit, including palette substitution, light/dark rendering, native focus,
 narrow layouts, enlarged text, image failure, and no-JavaScript behavior.

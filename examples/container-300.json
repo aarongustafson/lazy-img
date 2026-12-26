@@ -1,0 +1,16 @@
+{
+	"id": "container-300",
+	"title": "Small Container (min-inline-size: 300px)",
+	"description": "container-300/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Small Container (min-inline-size: 300px) code 2",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "container-300/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [{ "file": "container-300/source.html", "language": "html" }]
+}

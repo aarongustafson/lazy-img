@@ -1,0 +1,30 @@
+<label for="width-1">Width of container 1</label>
+<input
+	id="width-1"
+	type="range"
+	min="0"
+	max="550"
+	step="1"
+	value="200"
+	data-resize="container-1"
+/>
+<div
+	id="container-1"
+	class="demo-container small"
+	style="resize: horizontal; overflow: auto; width: 200px"
+>
+	<div class="container-info">
+		📏 Current width:
+		<strong
+			><span class="width-tracker" data-container="container-1">200</span
+			>px</strong
+		>
+		/ Min: 300px
+	</div>
+	<lazy-img
+		src="../examples/assets/sample.svg"
+		alt="Mountain trail at sunrise illustration"
+		min-inline-size="300"
+	>
+	</lazy-img>
+</div>

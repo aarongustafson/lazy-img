@@ -1,0 +1,110 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/lazy-img",
+	"component": {
+		"package": "@aarongustafson/lazy-img",
+		"tagName": "lazy-img",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"lazy-img.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"assets": [
+		{ "file": "media/sample.svg", "output": "examples/assets/sample.svg" },
+		{
+			"file": "media/sample-small.svg",
+			"output": "examples/assets/sample-small.svg"
+		},
+		{
+			"file": "media/sample-large.svg",
+			"output": "examples/assets/sample-large.svg"
+		}
+	],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "lazy-img Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index/introduction.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{
+					"id": "basic-example",
+					"title": "Basic Example",
+					"description": "basic-example/description.html",
+					"examples": ["basic-usage.json"]
+				},
+				{
+					"id": "container-query-example",
+					"title": "Container Query Example (Default)",
+					"description": "container-query-example/description.html",
+					"examples": ["container-300.json", "container-500.json"]
+				},
+				{
+					"id": "media-query-example",
+					"title": "Media Query Example",
+					"description": "media-query-example/description.html",
+					"examples": ["viewport-768.json"]
+				},
+				{
+					"id": "view-mode-example",
+					"title": "View Mode (Scroll-Based Loading)",
+					"description": "view-mode-example/description.html",
+					"examples": [
+						"view-entry.json",
+						"view-half.json",
+						"view-preload.json"
+					]
+				},
+				{
+					"id": "responsive-images",
+					"title": "Responsive Images with srcset and sizes",
+					"description": "responsive-images/description.html",
+					"examples": ["responsive-sources.json"]
+				},
+				{
+					"id": "named-breakpoints",
+					"title": "Named Breakpoints (CSS Custom Property)",
+					"description": "named-breakpoints/description.html",
+					"examples": ["named-media-breakpoints.json"]
+				},
+				{
+					"id": "events",
+					"title": "Events",
+					"description": "events/description.html",
+					"examples": ["request-event.json"]
+				},
+				{
+					"id": "state-attributes",
+					"title": "State Attributes",
+					"description": "state-attributes/description.html",
+					"examples": ["state-visibility.json"]
+				},
+				{ "example": "failure-example.json" },
+				{ "example": "native-fallback-example.json" }
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "lazy-img via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm/introduction.html",
+			"registration": "esm/registration.html",
+			"sections": [{ "example": "esm-manual-registration.json" }],
+			"shell": "esm/page.html"
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "lazy-img via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg/introduction.html",
+			"registration": "unpkg/registration.html",
+			"sections": [{ "example": "unpkg-guarded-registration.json" }],
+			"shell": "unpkg/page.html"
+		}
+	]
+}

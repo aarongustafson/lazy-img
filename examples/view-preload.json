@@ -1,0 +1,16 @@
+{
+	"id": "view-preload",
+	"title": "Preload Before Visible (entry -200px)",
+	"description": "view-preload/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Preload Before Visible (entry -200px) code 7",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "view-preload/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [{ "file": "view-preload/source.html", "language": "html" }]
+}

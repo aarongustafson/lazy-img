@@ -1,0 +1,10 @@
+{
+	"id": "basic-usage",
+	"title": "Basic Usage",
+	"description": "basic-usage/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Basic Usage code 1", "live": "Live example" },
+	"live": { "html": "basic-usage/live.html" },
+	"sources": [{ "file": "basic-usage/source.html", "language": "html" }]
+}

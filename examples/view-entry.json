@@ -1,0 +1,16 @@
+{
+	"id": "view-entry",
+	"title": "Basic View Mode (default: entry 0%)",
+	"description": "view-entry/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Basic View Mode (default: entry 0%) code 5",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "view-entry/live.html",
+		"behavior": { "file": "behaviors/demo.js", "export": "mount" }
+	},
+	"sources": [{ "file": "view-entry/source.html", "language": "html" }]
+}

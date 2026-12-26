@@ -1,0 +1,38 @@
+<label for="width-state">Width of state container</label>
+<input
+	id="width-state"
+	type="range"
+	min="0"
+	max="550"
+	step="1"
+	value="300"
+	data-resize="state-demo-container"
+/>
+<div
+	id="state-demo-container"
+	class="demo-container small"
+	style="resize: horizontal; overflow: auto; width: 300px"
+>
+	<div class="container-info">
+		📏 Current width:
+		<strong
+			><span class="width-tracker" data-container="state-demo-container"
+				>300</span
+			>px</strong
+		>
+		/ Min: 400px
+	</div>
+	<lazy-img
+		id="state-demo-img"
+		src="../examples/assets/sample.svg"
+		alt="Mountain trail at sunrise illustration"
+		min-inline-size="400"
+	>
+	</lazy-img>
+	<div class="state-indicator">
+		State:
+		<strong id="state-display"
+			>Not requested; requires JavaScript to check conditions.</strong
+		>
+	</div>
+</div>

@@ -1,0 +1,65 @@
+lazy-img,
+:is(.demo, .component-story) img,
+input[type='range'] {
+	max-inline-size: 100%;
+}
+
+:is(.demo, .component-story) img {
+	height: auto;
+}
+
+.demo-container {
+	max-inline-size: 100%;
+}
+
+.demo-container {
+	box-sizing: content-box;
+	container-type: inline-size;
+	border: 2px dashed CanvasText;
+	padding: 1rem;
+	margin: 1rem 0;
+	max-inline-size: calc(100% - 2rem - 4px);
+}
+
+.container-info {
+	background: Canvas;
+	color: CanvasText;
+	padding: 0.5rem;
+	margin-bottom: 1rem;
+	font-family: system-monospace, monospace;
+	font-size: 0.9em;
+}
+
+.load-time-display {
+	background: Canvas;
+	color: CanvasText;
+	margin-top: 0.5rem;
+	border-left: 3px dashed CanvasText;
+	padding-inline-start: 0.5rem;
+	font-family: system-monospace, monospace;
+}
+
+.load-time-display.loaded {
+	background: Canvas;
+	color: CanvasText;
+	border-left-style: solid;
+}
+
+.cdn-example lazy-img {
+	display: block;
+	max-width: 600px;
+}
+
+#state-demo-container lazy-img[loaded]:not([qualifies]) {
+	display: none;
+}
+
+#state-demo-container .state-indicator {
+	font-family: system-monospace, monospace;
+	font-size: 0.85em;
+	padding: 0.5rem;
+	margin-top: 0.5rem;
+	background: Canvas;
+	color: CanvasText;
+	border-left: 3px solid CanvasText;
+}

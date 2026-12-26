@@ -1,0 +1,15 @@
+{
+	"id": "native-fallback-example",
+	"title": "Essential image without JavaScript",
+	"description": "native-fallback-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Essential image without JavaScript code 13",
+		"live": "Live example"
+	},
+	"live": { "html": "native-fallback-example/live.html" },
+	"sources": [
+		{ "file": "native-fallback-example/source.html", "language": "html" }
+	]
+}
