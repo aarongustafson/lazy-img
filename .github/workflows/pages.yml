@@ -37,7 +37,7 @@ jobs:
               with:
                   node-version: '24.x'
                   cache: npm
-            - run: npm ci
+            - run: npm ci --ignore-scripts
             - name: Build Pages
               run: npm run pages:build
             - uses: actions/configure-pages@v4

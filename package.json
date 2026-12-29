@@ -81,8 +81,8 @@
 	},
 	"devDependencies": {
 		"@aarongustafson/tabbed-interface": "3.2.0",
-		"@playwright/test": "^1.64.0",
 		"@open-wc/eslint-config": "^13.1.0",
+		"@playwright/test": "^1.64.0",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/user-event": "^14.6.7",
 		"@vitest/coverage-v8": "^5.0.5",
@@ -91,11 +91,18 @@
 		"eslint-config-prettier": "^10.1.8",
 		"happy-dom": "^21.0.4",
 		"marked": "18.1.0",
+		"microlighter": "2.2.0",
 		"prettier": "^3.9.9",
+		"unbash": "^6.0.6",
 		"vitest": "^5.0.5",
-		"microlighter": "2.2.0"
+		"yaml": "^2.9.1"
 	},
 	"publishConfig": {
 		"access": "public"
+	},
+	"packageManager": "npm@12.2.3",
+	"allowScripts": {
+		"fsevents": false,
+		"unrs-resolver": false
 	}
 }
