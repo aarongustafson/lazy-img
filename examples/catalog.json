@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/lazy-img",
 		"tagName": "lazy-img",
 		"registrationExport": "./define.js",
-		"version": "2.2.0"
+		"version": "2.3.0"
 	},
 	"styles": "lazy-img,\n:is(.demo, .component-story) img,\ninput[type='range'] {\n\tmax-inline-size: 100%;\n}\n\n:is(.demo, .component-story) img {\n\theight: auto;\n}\n\n.demo-container {\n\tmax-inline-size: 100%;\n}\n\n.demo-container {\n\tbox-sizing: content-box;\n\tcontainer-type: inline-size;\n\tborder: 2px dashed CanvasText;\n\tpadding: 1rem;\n\tmargin: 1rem 0;\n\tmax-inline-size: calc(100% - 2rem - 4px);\n}\n\n.container-info {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tpadding: 0.5rem;\n\tmargin-bottom: 1rem;\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.9em;\n}\n\n.load-time-display {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tmargin-top: 0.5rem;\n\tborder-left: 3px dashed CanvasText;\n\tpadding-inline-start: 0.5rem;\n\tfont-family: system-monospace, monospace;\n}\n\n.load-time-display.loaded {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-left-style: solid;\n}\n\n.cdn-example lazy-img {\n\tdisplay: block;\n\tmax-width: 600px;\n}\n\n#state-demo-container lazy-img[loaded]:not([qualifies]) {\n\tdisplay: none;\n}\n\n#state-demo-container .state-indicator {\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.85em;\n\tpadding: 0.5rem;\n\tmargin-top: 0.5rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-left: 3px solid CanvasText;\n}\n",
 	"publicFiles": [
@@ -390,8 +390,8 @@
 				{
 					"file": "esm/registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { LazyImgElement } from 'https://esm.sh/@aarongustafson/lazy-img@2.2.0/lazy-img.js?bundle&target=es2022';\n\n  if (!customElements.get('lazy-img')) {\n    customElements.define('lazy-img', LazyImgElement);\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { LazyImgElement } from 'https://esm.sh/@aarongustafson/lazy-img@2.2.0/lazy-img.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('lazy-img')) {\n    customElements.define('lazy-img', LazyImgElement);\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { LazyImgElement } from 'https://esm.sh/@aarongustafson/lazy-img@2.3.0/lazy-img.js?bundle&target=es2022';\n\n  if (!customElements.get('lazy-img')) {\n    customElements.define('lazy-img', LazyImgElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { LazyImgElement } from 'https://esm.sh/@aarongustafson/lazy-img@2.3.0/lazy-img.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('lazy-img')) {\n    customElements.define('lazy-img', LazyImgElement);\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "esm-manual-registration/source.html",
